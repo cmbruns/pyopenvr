@@ -363,6 +363,26 @@ class Function(FunctionBase):
 
 
 class Method(FunctionBase):
+    def ctypes_string(self):
+        if self.name in ('GetRequestedVulkanInstanceExtensions',
+                         'GetRequestedVulkanDeviceExtensions'):
+            # IVRRuntimeInformation: upstream gives these no
+            # VR_OUT_STRING annotation, and their (bufferSize, value,
+            # requiredSize) shape does not fit the output-string
+            # machinery, which would pass a single c_char as the
+            # buffer. Wrap them by hand with the usual two-call
+            # pattern instead.
+            docstring = f'"""{self.docstring}"""\n                    ' if self.docstring else ''
+            return textwrap.dedent(f"""\
+                def {self.py_method_name()}(self, type_):
+                    {docstring}fn = self.function_table.{self.py_method_name()}
+                    requiredSize = c_uint32()
+                    fn(type_, 0, None, byref(requiredSize))
+                    value = ctypes.create_string_buffer(max(1, requiredSize.value))
+                    result = fn(type_, len(value), value, byref(requiredSize))
+                    return result, bytes(value.value).decode('utf-8')""")
+        return super().ctypes_string(in_params=['self', ])
+
     def ctypes_fntable_string(self):
         method_name = self.name[0].lower() + self.name[1:]
         param_list = [translate_type(self.type.spelling), ]
@@ -371,9 +391,6 @@ class Method(FunctionBase):
         params = ', '.join(param_list)
         result = f'("{method_name}", OPENVR_FNTABLE_CALLTYPE({params})),'
         return result
-
-    def ctypes_string(self):
-        return super().ctypes_string(in_params=['self', ])
 
 
 class Parameter(Declaration):

@@ -102,10 +102,20 @@ class Parser(object):
     def parse_enum(self, cursor):
         name = cursor.spelling
         enum = model.EnumDecl(name=name)
+        # Scoped enums (enum class, e.g. EVRDistortionChannel) have
+        # unprefixed enumerators in C++ (Red, Green, ...). Prefix them
+        # following the existing convention (EVREye -> Eye_Left), so
+        # they do not pollute the module namespace as bare Red/Count.
+        prefix = ''
+        if cursor.is_scoped_enum():
+            prefix = name.removeprefix('E').removeprefix('VR') + '_'
         for child in cursor.get_children():
             if child.kind == CursorKind.ENUM_CONSTANT_DECL:
                 value1 = child.enum_value
-                enum_const = model.EnumConstant(name=child.spelling, value=value1)
+                const_name = child.spelling
+                if prefix and not const_name.startswith(prefix):
+                    const_name = prefix + const_name
+                enum_const = model.EnumConstant(name=const_name, value=value1)
                 enum.add_constant(enum_const)
             else:
                 self.report_unparsed(child)

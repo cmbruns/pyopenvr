@@ -211,6 +211,43 @@ class CTypesGenerator(object):
                 print(declaration, file=file_out)
                 print('', file=file_out)
 
+        # Compatibility aliases for constants upstream renamed or
+        # removed in OpenVR 2.15/2.18. Emitted only when the new name
+        # exists and the old one does not, so regenerating against an
+        # older header is unaffected.
+        enum_constant_names = {
+            c.name
+            for declaration in declarations
+            if isinstance(declaration, model.EnumDecl)
+            for c in declaration.constants
+        }
+        aliases = [
+            ('VREvent_FocusEnter', 'VREvent_MouseEnter'),
+            ('VREvent_FocusLeave', 'VREvent_MouseLeave'),
+            ('VREvent_OverlayFocusChanged', 'VREvent_OverlayMouseFocusChanged'),
+            ('VREvent_InputFocusCaptured', 'VREvent_VRInputFocusCaptured_DEPRECATED'),
+            ('VREvent_InputFocusReleased', 'VREvent_VRInputFocusReleased_DEPRECATED'),
+            ('VREvent_InputFocusChanged', 'VREvent_VRInputFocusChanged'),
+            ('VREvent_MutualSteamCapabilitiesChanged', 'VREvent_CapabilitiesChanged'),
+            # Removed upstream and no longer sent; keep the values so
+            # existing comparisons keep working.
+            ('VREvent_OverlayGamepadFocusGained', 'ENUM_VALUE_TYPE(511)'),
+            ('VREvent_OverlayGamepadFocusLost', 'ENUM_VALUE_TYPE(512)'),
+            ('VREvent_SwitchGamepadFocus', 'ENUM_VALUE_TYPE(519)'),
+        ]
+        emitted_aliases = [
+            (old, new) for old, new in aliases
+            if old not in enum_constant_names
+            and (new in enum_constant_names or new.startswith('ENUM_VALUE_TYPE'))
+            and 'VREvent_MouseEnter' in enum_constant_names
+        ]
+        if emitted_aliases:
+            print('# Compatibility aliases for renamed/removed upstream constants',
+                  file=file_out)
+            for old, new in emitted_aliases:
+                print(f'{old} = {new}', file=file_out)
+            print('', file=file_out)
+
         print('', file=file_out)
         print(inspect.cleandoc('''
             ###################
