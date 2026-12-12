@@ -1,0 +1,15 @@
+{
+  "source": "builtin",
+  "applications": [
+    {
+      "app_key": "org.bruns.pyopenvr.hellovr_glfw",
+      "launch_type": "binary",
+      "binary_path_windows": "C:/Windows/System32/cmd.exe",
+      "strings": {
+        "en_us": {
+          "name": "hellovr_glfw"
+        }
+      }
+    }
+  ]
+}

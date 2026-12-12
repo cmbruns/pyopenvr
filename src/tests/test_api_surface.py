@@ -7,6 +7,7 @@ entry points.
 """
 
 import ctypes
+import platform
 import unittest
 
 import openvr
@@ -64,7 +65,14 @@ class TestApiSurface(unittest.TestCase):
     def test_struct_sizes(self):
         # Upstream static_asserts sizeof(VREvent_Data_t) == 48
         self.assertEqual(ctypes.sizeof(openvr.VREvent_Data_t), 48)
-        self.assertEqual(ctypes.sizeof(openvr.VREvent_t), 60)
+        # Upstream packs VREvent_t at 4 bytes on Linux/Apple ("mis-packed
+        # on Linux, preserved for compatibility") and 8 elsewhere, so
+        # data sits at offset 12 or 16 respectively. This guards the
+        # generator's PackHackStructure special case: losing it shifts
+        # data by 4 bytes on Linux/Darwin and breaks pollNextEvent.
+        expected_offset = 12 if platform.system() in ('Linux', 'Darwin') else 16
+        self.assertEqual(openvr.VREvent_t.data.offset, expected_offset)
+        self.assertEqual(ctypes.sizeof(openvr.VREvent_t), expected_offset + 48)
         self.assertEqual(ctypes.sizeof(openvr.DistortionCoordinate_t), 8)
         # Eye openness fields were appended in 2.18
         eye = openvr.VREyeTrackingData_t()

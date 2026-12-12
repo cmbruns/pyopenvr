@@ -6,6 +6,7 @@ import contextlib
 from ctypes import c_float, c_uint16, c_void_p, cast, sizeof
 import importlib.resources
 import inspect
+import os
 import sys
 import time
 
@@ -214,6 +215,11 @@ class CMainApplication(object):
         glfw.make_context_current(self.window)
         #
         self.hmd = openvr.init(openvr.VRApplication_Scene)
+        manifest_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hellovr_glfw.vrmanifest")
+        if os.path.exists(manifest_path):
+            apps = openvr.VRApplications()
+            apps.addApplicationManifest(manifest_path, temporary=True)  # temporary: don't persist registration
+            apps.identifyApplication(os.getpid(), 'org.bruns.pyopenvr.hellovr_glfw')
         #
         vr_sys = openvr.VRSystem()
         driver = vr_sys.getStringTrackedDeviceProperty(
