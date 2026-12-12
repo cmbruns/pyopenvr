@@ -1,8 +1,13 @@
 import os
 import shutil
+import sys
 
-# Copy libraries from openvr project
-openvr_path = 'C:/Users/cmbruns/Documents/git/openvr'
+# Copy libraries from openvr project. Pass the path to an openvr
+# checkout as the first argument, or set OPENVR_PATH.
+openvr_path = (
+    sys.argv[1] if len(sys.argv) > 1
+    else os.environ.get('OPENVR_PATH', 'C:/Users/cmbruns/Documents/git/openvr')
+)
 
 this_path = os.path.dirname(os.path.abspath(__file__))
 pyopenvr_path = os.path.dirname(this_path)
@@ -23,4 +28,12 @@ for olib, polib in conversions.items():
     print(src, dst)
     if not os.path.isfile(src):
         raise Exception(f'File does not exist {src}')
-    shutil.copyfile(src, dst)
+    if dst.endswith('.h'):
+        # The copied headers are committed with CRLF endings; normalize
+        # so the copy does not depend on the checkout's line endings.
+        with open(src, 'rb') as f:
+            contents = f.read().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
+        with open(dst, 'wb') as f:
+            f.write(contents)
+    else:
+        shutil.copyfile(src, dst)

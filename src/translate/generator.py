@@ -1,4 +1,5 @@
 import inspect
+import os
 import textwrap
 
 from translate.parser import Parser, resource_string
@@ -357,20 +358,28 @@ def main(sub_version=1):
     version = get_version(declarations)
     patch_version = str(version[2]).zfill(2) + str(sub_version).zfill(2)
     py_version = (version[0], version[1], patch_version)
-    write_version(
-        file_out=open('../openvr/version.py', 'w'),
-        version=py_version,
-    )
+    # Resolve output paths from this file, not the working directory,
+    # and write CRLF on every platform: the generated files are
+    # committed with CRLF endings, and platform-dependent endings
+    # would turn every regeneration into a whole-file diff.
+    src_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     generator = CTypesGenerator()
-    generator.generate(
-        declarations=declarations,
-        file_out=open('../openvr/__init__.py', 'w', newline=None),
-        version=version,
-    )
-    generator.generate_errors(
-        declarations=declarations,
-        file_out=open('../openvr/error_code/__init__.py', 'w', newline=None),
-    )
+    with open(os.path.join(src_path, 'openvr', 'version.py'),
+              'w', newline='\r\n') as file_out:
+        write_version(file_out=file_out, version=py_version)
+    with open(os.path.join(src_path, 'openvr', '__init__.py'),
+              'w', newline='\r\n') as file_out:
+        generator.generate(
+            declarations=declarations,
+            file_out=file_out,
+            version=version,
+        )
+    with open(os.path.join(src_path, 'openvr', 'error_code', '__init__.py'),
+              'w', newline='\r\n') as file_out:
+        generator.generate_errors(
+            declarations=declarations,
+            file_out=file_out,
+        )
 
 
 def write_version(version, file_out):
