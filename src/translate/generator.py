@@ -181,7 +181,7 @@ class CTypesGenerator(object):
         for declaration in declarations:
             if isinstance(declaration, model.StructureForwardDeclaration):
                 print('\n', file=file_out)
-                if declaration.docstring is not None:
+                if declaration.docstring:
                     print(f'# {declaration.docstring}', file=file_out)
                 print(declaration, file=file_out)
         print('\n', file=file_out)

@@ -4,6 +4,21 @@ import re
 import textwrap
 
 
+def unqualified(spelling):
+    """Strip namespace/elaboration prefixes from a clang type spelling.
+
+    Whether libclang spells a type 'vr::RenderModel_t', 'RenderModel_t',
+    or 'enum vr::EVRInitError' depends on the platform and libclang
+    version, so comparisons should not rely on the qualified form.
+    """
+    result = spelling.strip()
+    result = result.removeprefix('enum ')
+    result = result.removeprefix('struct ')
+    result = result.removeprefix('union ')
+    result = result.removeprefix('vr::')
+    return result
+
+
 class Declaration(object):
     def __init__(self, name, docstring=None):
         self.name = name
@@ -174,7 +189,7 @@ class FunctionBase(Declaration):
         return n[0].lower() + n[1:]
 
     def raise_error_code(self):
-        return re.match(r'(?:vr::)?E\S+Error$', self.type.spelling)
+        return re.match(r'E\S+Error$', unqualified(self.type.spelling))
 
     def returns_const_string(self):
         if not self.type.kind == TypeKind.POINTER:
@@ -392,7 +407,7 @@ class Parameter(Declaration):
         if self.type.kind != TypeKind.POINTER:
             return False
         t = translate_type(self.type.get_pointee().spelling)
-        if re.match(r'^(vr::)?E\S+Error$', t):
+        if re.match(r'^E\S+Error$', unqualified(t)):
             return True
         return False
 
@@ -445,9 +460,9 @@ class Parameter(Declaration):
             return False
         if pt.kind == TypeKind.POINTER:
             return True  # pointer to pointer
-        if pt.spelling == 'vr::RenderModel_t':  # IVRRenderModels.freeRenderModel()
+        if unqualified(pt.spelling) == 'RenderModel_t':  # IVRRenderModels.freeRenderModel()
             return False
-        if pt.spelling == 'vr::RenderModel_TextureMap_t':  # IVRRenderModels.freeTexture()
+        if unqualified(pt.spelling) == 'RenderModel_TextureMap_t':  # IVRRenderModels.freeTexture()
             return False
         return True
 
@@ -616,16 +631,16 @@ class Parameter(Declaration):
 
 class Struct(Declaration):
     def __init__(self, name, docstring=None):
-        if name == 'vr::VRControllerState001_t':
+        if unqualified(name) == 'VRControllerState001_t':
             name = 'VRControllerState_t'
         super().__init__(name=name, docstring=docstring)
         self.fields = []
         self.base = None
-        if name in [
+        if unqualified(name) in [
             'VRControllerState_t',
-            'vr::VREvent_t',
-            'vr::RenderModel_TextureMap_t',
-            'vr::RenderModel_t',
+            'VREvent_t',
+            'RenderModel_TextureMap_t',
+            'RenderModel_t',
         ]:
             self.base = 'PackHackStructure'
 
@@ -695,12 +710,12 @@ class Typedef(Declaration):
 
 
 def translate_error_category(type_):
-    error_category = type_.spelling
+    error_category = unqualified(type_.spelling)
     assert error_category.endswith('Error')
-    if error_category.startswith('vr::EVR'):
-        error_category = error_category[7:]
-    elif error_category.startswith('vr::E'):
-        error_category = error_category[5:]
+    if error_category.startswith('EVR'):
+        error_category = error_category[3:]
+    elif error_category.startswith('E'):
+        error_category = error_category[1:]
     else:
         assert False
     return f'openvr.error_code.{error_category}'

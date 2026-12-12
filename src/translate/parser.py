@@ -17,8 +17,9 @@ if platform.system() == "Windows":
 
 def clean_comment(cursor):
     docstring = cursor.raw_comment
-    if docstring is None:
-        return docstring
+    if not docstring:
+        # Older libclang returns None here; newer versions return ''
+        return None
     docstring = docstring.replace('\r', '')
     docstring = docstring.replace('\t', '   ')  # doc for IVRSystem::GetTimeSinceLastVsync has a tab
     docstring = inspect.cleandoc(docstring)
@@ -129,9 +130,12 @@ class Parser(object):
         self.parse_translation_unit(cursor=translation_unit.cursor)
         return self.items
 
-    def parse_function(self, cursor):
+    def parse_function(self, cursor, extern_c=False):
         name = cursor.spelling
-        is_c_function = False
+        # VR_INTERFACE expands to extern "C" plus __declspec(dllimport) on
+        # Windows, but plain extern "C" elsewhere, so the dllimport
+        # attribute alone does not identify these functions off Windows.
+        is_c_function = extern_c and name.startswith('VR_')
         if name.startswith('VR_'):
             for child in cursor.get_children():
                 if child.kind == CursorKind.DLLIMPORT_ATTR:
@@ -161,7 +165,7 @@ class Parser(object):
             rt = cursor.result_type
             if rt.kind == TypeKind.POINTER:
                 pt = rt.get_pointee()
-                if pt.spelling.startswith('vr::IVR'):
+                if pt.spelling.removeprefix('vr::').startswith('IVR'):
                     is_ivr_instance_function = True
         if is_ivr_instance_function:
             pass  # OK - we generate these from COpenVRContext
@@ -261,6 +265,15 @@ class Parser(object):
                 self.parse_enum(child)
             elif child.kind == CursorKind.FUNCTION_DECL:
                 self.parse_function(child)
+            elif child.kind == CursorKind.LINKAGE_SPEC:
+                # extern "C" declarations, e.g. the VR_INTERFACE functions
+                for grandchild in child.get_children():
+                    if grandchild.kind == CursorKind.FUNCTION_DECL:
+                        self.parse_function(grandchild, extern_c=True)
+                    else:
+                        self.report_unparsed(grandchild)
+            elif child.kind == CursorKind.STATIC_ASSERT:
+                pass  # compile-time check in the header; nothing to generate
             elif child.kind == CursorKind.UNEXPOSED_DECL:
                 self.parse_unexposed_decl(child)
             elif child.kind == CursorKind.CLASS_DECL:
@@ -298,7 +311,7 @@ class Parser(object):
     def parse_struct_decl(self, cursor):
         item = model.StructureForwardDeclaration(
             name=cursor.spelling,
-            docstring=cursor.brief_comment,
+            docstring=cursor.brief_comment or None,
         )
         self.items.append(item)
 
@@ -322,7 +335,7 @@ class Parser(object):
         original = cursor.underlying_typedef_type.spelling
         if str(original).endswith('VRControllerState001_t'):
             return
-        item = model.Typedef(alias=alias, original=original, docstring=cursor.brief_comment)
+        item = model.Typedef(alias=alias, original=original, docstring=cursor.brief_comment or None)
         self.items.append(item)
 
     def parse_unexposed_decl(self, cursor):
