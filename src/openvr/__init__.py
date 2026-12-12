@@ -1,6 +1,6 @@
 #!/bin/env python
 
-# Unofficial python bindings for OpenVR API version 2.12.14
+# Unofficial python bindings for OpenVR API version 2.18.4
 # from https://github.com/cmbruns/pyopenvr
 # based on OpenVR C++ API at https://github.com/ValveSoftware/openvr
 
@@ -110,8 +110,8 @@ class ID3D12CommandQueue(Structure):
 ####################
 
 k_nSteamVRVersionMajor = 2
-k_nSteamVRVersionMinor = 12
-k_nSteamVRVersionBuild = 14
+k_nSteamVRVersionMinor = 18
+k_nSteamVRVersionBuild = 4
 MaxDmabufPlaneCount = 4
 k_nDriverNone = 0xFFFFFFFF
 k_unMaxDriverDebugResponseSize = 32768
@@ -166,14 +166,15 @@ VRCompositor_ThrottleMask = 0xF00  # Number of frames the compositor is throttli
 VRCompositor_ReprojectionMotion_Enabled = 0x100  # Motion Smoothing is enabled in the UI for the currently running application
 VRCompositor_ReprojectionMotion_ForcedOn = 0x200  # Motion Smoothing is forced on in the UI for the currently running application
 VRCompositor_ReprojectionMotion_AppThrottled = 0x400  # Application is requesting throttling via ForceInterleavedReprojectionOn
-IVRSystem_Version = 'IVRSystem_023'
+IVRSystem_Version = 'IVRSystem_026'
 k_unMaxApplicationKeyLength = 128  # The maximum length of an application key
 k_pch_MimeType_HomeApp = 'vr/home'  # Currently recognized mime types
 k_pch_MimeType_GameTheater = 'vr/game_theater'
-IVRApplications_Version = 'IVRApplications_007'
+IVRApplications_Version = 'IVRApplications_008'
 k_unMaxSettingsKeyLength = 128  # The maximum length of a settings key
 IVRSettings_Version = 'IVRSettings_003'
 k_pch_SteamVR_Section = 'steamvr'
+k_pch_SteamVR_Contrast_Float = 'contrast'
 k_pch_SteamVR_RequireHmd_String = 'requireHmd'
 k_pch_SteamVR_ForcedDriverKey_String = 'forcedDriver'
 k_pch_SteamVR_ForcedHmdKey_String = 'forcedHmd'
@@ -184,6 +185,7 @@ k_pch_SteamVR_DisplayDebugY_Int32 = 'displayDebugY'
 k_pch_SteamVR_SendSystemButtonToAllApps_Bool = 'sendSystemButtonToAllApps'
 k_pch_SteamVR_LogLevel_Int32 = 'loglevel'
 k_pch_SteamVR_IPD_Float = 'ipd'
+k_pch_SteamVR_DominantEye_Int32 = 'dominantEye'
 k_pch_SteamVR_Background_String = 'background'
 k_pch_SteamVR_BackgroundUseDomeProjection_Bool = 'backgroundUseDomeProjection'
 k_pch_SteamVR_BackgroundCameraHeight_Float = 'backgroundCameraHeight'
@@ -191,6 +193,7 @@ k_pch_SteamVR_BackgroundDomeRadius_Float = 'backgroundDomeRadius'
 k_pch_SteamVR_GridColor_String = 'gridColor'
 k_pch_SteamVR_PlayAreaColor_String = 'playAreaColor'
 k_pch_SteamVR_TrackingLossColor_String = 'trackingLossColor'
+k_pch_SteamVR_StartColor_String = 'startColor'
 k_pch_SteamVR_ShowStage_Bool = 'showStage'
 k_pch_SteamVR_DrawTrackingReferences_Bool = 'drawTrackingReferences'
 k_pch_SteamVR_ActivateMultipleDrivers_Bool = 'activateMultipleDrivers'
@@ -203,6 +206,18 @@ k_pch_SteamVR_SupersampleScale_Float = 'supersampleScale'
 k_pch_SteamVR_MaxRecommendedResolution_Int32 = 'maxRecommendedResolution'
 k_pch_SteamVR_MotionSmoothing_Bool = 'motionSmoothing'
 k_pch_SteamVR_MotionSmoothingOverride_Int32 = 'motionSmoothingOverride'
+k_pch_SteamVR_DepthReprojection_Bool = 'depthReprojection'
+k_pch_SteamVR_DepthReprojectionOverride_Int32 = 'depthReprojectionOverride'
+k_pch_SteamVR_DepthReprojectionMesh_Bool = 'depthReprojectionMesh'
+k_pch_SteamVR_DepthReprojectionMeshScale_Float = 'depthReprojectionMeshScale'
+k_pch_SteamVR_DepthReprojectionMeshGridResolution_Int32 = 'depthReprojectionMeshGridResolution'
+k_pch_SteamVR_DepthReprojectionMeshIgnoreMotionVectors_Bool = 'depthReprojectionMeshIgnoreMotionVectors'
+k_pch_SteamVR_WarpMeshWireframe_Bool = 'warpMeshWireframe'
+k_pch_SteamVR_DisableMotionSmoothingReferenceAlign_Bool = 'disableMotionSmoothingReferenceAlign'
+k_pch_SteamVR_SceneRotationOnlyReprojection_Bool = 'sceneRotationOnlyReprojection'
+k_pch_SteamVR_AppMotionVectors_Bool = 'appMotionVectors'
+k_pch_SteamVR_FoveatedSharpening_Bool = 'sharpening'
+k_pch_SteamVR_FoveatedSharpeningOverride_Int32 = 'sharpeningOverride'
 k_pch_SteamVR_FramesToThrottle_Int32 = 'framesToThrottle'
 k_pch_SteamVR_AdditionalFramesToPredict_Int32 = 'additionalFramesToPredict'
 k_pch_SteamVR_WorldScale_Float = 'worldScale'
@@ -240,6 +255,8 @@ k_pch_SteamVR_DoNotFadeToGrid = 'doNotFadeToGrid'
 k_pch_SteamVR_EnableSharedResourceJournaling = 'enableSharedResourceJournaling'
 k_pch_SteamVR_EnableSafeMode = 'enableSafeMode'
 k_pch_SteamVR_PreferredRefreshRate = 'preferredRefreshRate'
+k_pch_SteamVR_DefaultPerAppRefreshRate = 'defaultPerAppRefreshRate'
+k_pch_SteamVR_UnifiedPerAppRefreshRateAndThrottling = 'unifiedPerAppRefreshRateAndThrottling'
 k_pch_SteamVR_LastVersionNotice = 'lastVersionNotice'
 k_pch_SteamVR_LastVersionNoticeDate = 'lastVersionNoticeDate'
 k_pch_SteamVR_HmdDisplayColorGainR_Float = 'hmdDisplayColorGainR'
@@ -257,6 +274,11 @@ k_pch_SteamVR_DisplayPortTrainingMode_Int = 'displayPortTrainingMode'
 k_pch_SteamVR_UsePrism_Bool = 'usePrism'
 k_pch_SteamVR_AllowFallbackMirrorWindowLinux_Bool = 'allowFallbackMirrorWindowLinux'
 k_pch_SteamVR_DisableKeyboardPrivacy_Bool = 'disableKeyboardPrivacy'
+k_pch_SteamVR_EnvironmentMode_Int = 'environmentMode'
+k_pch_SteamVR_PerformanceProfile_String = 'performanceProfile'
+k_pch_SteamVR_LinuxPipewireForceRouting_Bool = 'linuxPipewireForceRouting'
+k_pch_SteamVR_DisableLinuxWaitForPresent_Bool = 'disableLinuxWaitForPresent'
+k_pch_SteamVR_ForceDisableLinuxVulkanAsync_Bool = 'forceDisableLinuxVulkanAsync'
 k_pch_OpenXR_Section = 'openxr'
 k_pch_OpenXR_MetaUnityPluginCompatibility_Int32 = 'metaUnityPluginCompatibility'
 k_pch_DirectMode_Section = 'direct_mode'
@@ -313,6 +335,8 @@ k_pch_Perf_SaveTimingsOnExit_Bool = 'saveTimingsOnExit'
 k_pch_Perf_TestData_Float = 'perfTestData'
 k_pch_Perf_GPUProfiling_Bool = 'GPUProfiling'
 k_pch_Perf_GpuBusMonitoring_Bool = 'gpuBusMonitoring'
+k_pch_Perf_DrawPerfCriteriaOverlay_Bool = 'drawPerfCriteriaOverlay'
+k_pch_Perf_DrawPerfCriteriaGameTextures_Int = 'drawPerfCriteriaGameTextures'
 k_pch_CollisionBounds_Section = 'collisionBounds'
 k_pch_CollisionBounds_Style_Int32 = 'CollisionBoundsStyle'
 k_pch_CollisionBounds_GroundPerimeterOn_Bool = 'CollisionBoundsGroundPerimeterOn'
@@ -336,6 +360,7 @@ k_pch_Camera_BoundsColorGammaB_Int32 = 'cameraBoundsColorGammaB'
 k_pch_Camera_BoundsColorGammaA_Int32 = 'cameraBoundsColorGammaA'
 k_pch_Camera_BoundsStrength_Int32 = 'cameraBoundsStrength'
 k_pch_Camera_RoomViewStyle_Int32 = 'roomViewStyle'
+k_pch_Camera_AllowBubbleInImmersiveApps = 'AllowBubbleInImmersiveApps'
 k_pch_audio_Section = 'audio'
 k_pch_audio_SetOsDefaultPlaybackDevice_Bool = 'setOsDefaultPlaybackDevice'
 k_pch_audio_EnablePlaybackDeviceOverride_Bool = 'enablePlaybackDeviceOverride'
@@ -355,6 +380,9 @@ k_pch_audio_LastHmdPlaybackDeviceId_String = 'lastHmdPlaybackDeviceId'
 k_pch_audio_VIVEHDMIGain = 'viveHDMIGain'
 k_pch_audio_DualSpeakerAndJackOutput_Bool = 'dualSpeakerAndJackOutput'
 k_pch_audio_MuteMicMonitor_Bool = 'muteMicMonitor'
+k_pch_audio_SpatializeApp_Bool = 'enableSpatialize'
+k_pch_audio_Spatialize_Bool = 'enableSpatializeGlobal'
+k_pch_audio_SpatializeSurround_Bool = 'enableSpatializeSurround'
 k_pch_Power_Section = 'power'
 k_pch_Power_PowerOffOnExit_Bool = 'powerOffOnExit'
 k_pch_Power_TurnOffScreensTimeout_Float = 'turnOffScreensTimeout'
@@ -362,18 +390,18 @@ k_pch_Power_TurnOffControllersTimeout_Float = 'turnOffControllersTimeout'
 k_pch_Power_ReturnToWatchdogTimeout_Float = 'returnToWatchdogTimeout'
 k_pch_Power_AutoLaunchSteamVROnButtonPress = 'autoLaunchSteamVROnButtonPress'
 k_pch_Power_PauseCompositorOnStandby_Bool = 'pauseCompositorOnStandby'
+k_pch_Power_OverrideWindowsPowerScheme_Bool = 'overrideWindowsPowerScheme'
 k_pch_Dashboard_Section = 'dashboard'
 k_pch_Dashboard_EnableDashboard_Bool = 'enableDashboard'
 k_pch_Dashboard_ArcadeMode_Bool = 'arcadeMode'
 k_pch_Dashboard_Position = 'position'
-k_pch_Dashboard_DesktopScale = 'desktopScale'
 k_pch_Dashboard_DashboardScale = 'dashboardScale'
 k_pch_Dashboard_UseStandaloneSystemLayer = 'standaloneSystemLayer'
 k_pch_Dashboard_AllowSteamOverlays_Bool = 'allowSteamOverlays'
 k_pch_Dashboard_AllowVRGamepadUI_Bool = 'allowVRGamepadUI'
-k_pch_Dashboard_AllowVRGamepadUIViaGamescope_Bool = 'allowVRGamepadUIViaGamescope'
 k_pch_Dashboard_SteamMatchesHMDFramerate = 'steamMatchesHMDFramerate'
 k_pch_Dashboard_GrabHandleAcceleration = 'grabHandleAcceleration'
+k_pch_Dashboard_OverlayBacksideColor_String = 'overlayBacksideColor'
 k_pch_modelskin_Section = 'modelskins'
 k_pch_Driver_Enable_Bool = 'enable'
 k_pch_Driver_BlockedBySafemode_Bool = 'blocked_by_safe_mode'
@@ -394,6 +422,7 @@ k_pch_App_BindingPreviousURLSuffix_String = 'PreviousURL'
 k_pch_App_NeedToUpdateAutosaveSuffix_Bool = 'NeedToUpdateAutosave'
 k_pch_App_DominantHand_Int32 = 'DominantHand'
 k_pch_App_BlockOculusSDK_Bool = 'blockOculusSDK'
+k_pch_App_DisableStageRecentering1_0_Bool = 'disableStageRecentering1_0'
 k_pch_Trackers_Section = 'trackers'
 k_pch_DesktopUI_Section = 'DesktopUI'
 k_pch_LastKnown_Section = 'LastKnown'
@@ -409,8 +438,9 @@ k_pch_Input_RightThumbstickRotation_Float = 'rightThumbstickRotation'
 k_pch_Input_ThumbstickDeadzone_Float = 'thumbstickDeadzone'
 k_pch_GpuSpeed_Section = 'GpuSpeed'
 k_pch_XRRenderModelCache_Section = 'XRRenderModelUuidCache'
+k_pch_XRStationaryReferenceCache_Section = 'XRStationaryReferenceCache'
 IVRChaperone_Version = 'IVRChaperone_004'
-IVRChaperoneSetup_Version = 'IVRChaperoneSetup_006'
+IVRChaperoneSetup_Version = 'IVRChaperoneSetup_007'
 IVRCompositor_Version = 'IVRCompositor_029'
 k_unHeadsetViewMaxWidth = 3840
 k_unHeadsetViewMaxHeight = 2160
@@ -422,7 +452,7 @@ k_unVROverlayMaxKeyLength = 128  # The maximum length of an overlay key in bytes
 k_unVROverlayMaxNameLength = 128  # The maximum length of an overlay name in bytes, counting the terminating null character.
 k_unMaxOverlayCount = 128  # The maximum number of overlays that can exist in the system at one time.
 k_unMaxOverlayIntersectionMaskPrimitivesCount = 32  # The maximum number of overlay intersection mask primitives per overlay
-IVROverlay_Version = 'IVROverlay_028'
+IVROverlay_Version = 'IVROverlay_029'
 IVROverlayView_Version = 'IVROverlayView_003'
 k_pch_Controller_Component_GDC2015 = 'gdc2015'  # Canonical coordinate system of the gdc 2015 wired controller, provided for backwards compatibility
 k_pch_Controller_Component_Base = 'base'  # For controllers with an unambiguous 'base'.
@@ -446,13 +476,14 @@ k_unMaxBoneNameLength = 32  # Maximum number of characters in a bone name, inclu
 k_nActionSetOverlayGlobalPriorityMin = 0x01000000  # * Experimental global action set priority * These constants are part of the experimental support in SteamVR for overlay apps selectively overriding input in the base scene application. This may be useful for overlay applications that need to use part or all of a controller without taking away all input to the game. This system must be enabled by the "Experimental overlay input overrides" setting in the developer section of SteamVR settings.
 k_nActionSetOverlayGlobalPriorityMax = 0x01FFFFFF
 k_nActionSetPriorityReservedMin = 0x02000000
-IVRInput_Version = 'IVRInput_010'
+IVRInput_Version = 'IVRInput_012'
 k_ulInvalidIOBufferHandle = 0
 IVRIOBuffer_Version = 'IVRIOBuffer_002'
 k_ulInvalidSpatialAnchorHandle = 0
 IVRSpatialAnchors_Version = 'IVRSpatialAnchors_001'
 IVRDebug_Version = 'IVRDebug_001'
-IVRIPCResourceManagerClient_Version = 'IVRIPCResourceManagerClient_002'
+IVRIPCResourceManagerClient_Version = 'IVRIPCResourceManagerClient_004'
+IVRRuntimeInformation_Version = 'IVRRuntimeInformation_001'
 
 #########################
 # Expose enum constants #
@@ -580,12 +611,16 @@ Prop_AllowCameraToggle_Bool = ENUM_VALUE_TYPE(1055)
 Prop_AllowLightSourceFrequency_Bool = ENUM_VALUE_TYPE(1056)
 Prop_SteamRemoteClientID_Uint64 = ENUM_VALUE_TYPE(1057)
 Prop_Reserved_1058 = ENUM_VALUE_TYPE(1058)
+Prop_Reserved_1059 = ENUM_VALUE_TYPE(1059)
+Prop_Reserved_1060 = ENUM_VALUE_TYPE(1060)
+Prop_Reserved_1061 = ENUM_VALUE_TYPE(1061)
+Prop_Reserved_1062 = ENUM_VALUE_TYPE(1062)
 Prop_ReportsTimeSinceVSync_Bool = ENUM_VALUE_TYPE(2000)
 Prop_SecondsFromVsyncToPhotons_Float = ENUM_VALUE_TYPE(2001)
 Prop_DisplayFrequency_Float = ENUM_VALUE_TYPE(2002)
 Prop_UserIpdMeters_Float = ENUM_VALUE_TYPE(2003)
 Prop_CurrentUniverseId_Uint64 = ENUM_VALUE_TYPE(2004)
-Prop_PreviousUniverseId_Uint64 = ENUM_VALUE_TYPE(2005)
+Prop_PreviousUniverseId_Uint64_deprecated = ENUM_VALUE_TYPE(0)
 Prop_DisplayFirmwareVersion_Uint64 = ENUM_VALUE_TYPE(2006)
 Prop_IsOnDesktop_Bool = ENUM_VALUE_TYPE(2007)
 Prop_DisplayMCType_Int32 = ENUM_VALUE_TYPE(2008)
@@ -674,6 +709,7 @@ Prop_DriverProvidedChaperoneJson_String = ENUM_VALUE_TYPE(2095)
 Prop_ForceSystemLayerUseAppPoses_Bool = ENUM_VALUE_TYPE(2096)
 Prop_DashboardLinkSupport_Int32 = ENUM_VALUE_TYPE(2097)
 Prop_DisplayMinUIAnalogGain_Float = ENUM_VALUE_TYPE(2098)
+Prop_Hmd_BlankOnFramerateChange_Bool = ENUM_VALUE_TYPE(2099)
 Prop_IpdUIRangeMinMeters_Float = ENUM_VALUE_TYPE(2100)
 Prop_IpdUIRangeMaxMeters_Float = ENUM_VALUE_TYPE(2101)
 Prop_Hmd_SupportsHDCP14LegacyCompat_Bool = ENUM_VALUE_TYPE(2102)
@@ -691,6 +727,12 @@ Prop_Hmd_MaxDistortedTextureHeight_Int32 = ENUM_VALUE_TYPE(2114)
 Prop_Hmd_AllowSupersampleFiltering_Bool = ENUM_VALUE_TYPE(2115)
 Prop_Hmd_AllowsClientToControlTextureIndex = ENUM_VALUE_TYPE(2116)
 Prop_Reserved_2117 = ENUM_VALUE_TYPE(2117)
+Prop_Hmd_RecommendedResolutionPixelsSteps_Int32 = ENUM_VALUE_TYPE(2118)
+Prop_Reserved_2119 = ENUM_VALUE_TYPE(2119)
+Prop_Hmd_AppPreferencesSectionName_String = ENUM_VALUE_TYPE(2120)
+Prop_Hmd_RecommendedResolutionIsPerApp_Bool = ENUM_VALUE_TYPE(2121)
+Prop_Hmd_CameraSettingsModel_Int32 = ENUM_VALUE_TYPE(2122)
+Prop_Hmd_MaxRefreshRateForAppRenderModels_Float = ENUM_VALUE_TYPE(2123)
 Prop_DriverRequestedMuraCorrectionMode_Int32 = ENUM_VALUE_TYPE(2200)
 Prop_DriverRequestedMuraFeather_InnerLeft_Int32 = ENUM_VALUE_TYPE(2201)
 Prop_DriverRequestedMuraFeather_InnerRight_Int32 = ENUM_VALUE_TYPE(2202)
@@ -712,6 +754,8 @@ Prop_Audio_DriverRecordingVolume_Float = ENUM_VALUE_TYPE(2308)
 Prop_Audio_DriverRecordingMute_Bool = ENUM_VALUE_TYPE(2309)
 Prop_Audio_PipewirePlaybackNode_Int32 = ENUM_VALUE_TYPE(2400)
 Prop_Audio_PipewireRecordingNode_Int32 = ENUM_VALUE_TYPE(2401)
+Prop_Hmd_ForceRoomViewOutsideChaperone_Bool = ENUM_VALUE_TYPE(2500)
+Prop_Hmd_AllowHeadCenterOffset_Bool = ENUM_VALUE_TYPE(2501)
 Prop_AttachedDeviceId_String = ENUM_VALUE_TYPE(3000)
 Prop_SupportedButtons_Uint64 = ENUM_VALUE_TYPE(3001)
 Prop_Axis0Type_Int32 = ENUM_VALUE_TYPE(3002)
@@ -720,6 +764,7 @@ Prop_Axis2Type_Int32 = ENUM_VALUE_TYPE(3004)
 Prop_Axis3Type_Int32 = ENUM_VALUE_TYPE(3005)
 Prop_Axis4Type_Int32 = ENUM_VALUE_TYPE(3006)
 Prop_ControllerRoleHint_Int32 = ENUM_VALUE_TYPE(3007)
+Prop_Reserved_3008 = ENUM_VALUE_TYPE(3008)
 Prop_FieldOfViewLeftDegrees_Float = ENUM_VALUE_TYPE(4000)
 Prop_FieldOfViewRightDegrees_Float = ENUM_VALUE_TYPE(4001)
 Prop_FieldOfViewTopDegrees_Float = ENUM_VALUE_TYPE(4002)
@@ -755,6 +800,7 @@ Prop_SupportsXrTextureSets_Bool = ENUM_VALUE_TYPE(6008)
 Prop_SupportsXrEyeGazeInteraction_Bool = ENUM_VALUE_TYPE(6009)
 Prop_DeviceHasNoIMU_Bool = ENUM_VALUE_TYPE(6010)
 Prop_UseAdvancedPrediction_Bool = ENUM_VALUE_TYPE(6011)
+Prop_Reserved_6012 = ENUM_VALUE_TYPE(6012)
 Prop_ControllerType_String = ENUM_VALUE_TYPE(7000)
 Prop_ControllerHandSelectionPriority_Int32 = ENUM_VALUE_TYPE(7002)
 Prop_VendorSpecific_Reserved_Start = ENUM_VALUE_TYPE(10000)
@@ -790,6 +836,10 @@ HmdTrackingStyle_Lighthouse = ENUM_VALUE_TYPE(1)
 HmdTrackingStyle_OutsideInCameras = ENUM_VALUE_TYPE(2)
 HmdTrackingStyle_InsideOutCameras = ENUM_VALUE_TYPE(3)
 
+ECameraSettingsModel = ENUM_TYPE
+ECameraSettingsModel_Default = ENUM_VALUE_TYPE(0)
+ECameraSettingsModel_SteamFrame = ENUM_VALUE_TYPE(1)
+
 EVRSubmitFlags = ENUM_TYPE
 Submit_Default = ENUM_VALUE_TYPE(0)
 Submit_LensDistortionAlreadyApplied = ENUM_VALUE_TYPE(1)
@@ -797,14 +847,19 @@ Submit_GlRenderBuffer = ENUM_VALUE_TYPE(2)
 Submit_Reserved = ENUM_VALUE_TYPE(4)
 Submit_TextureWithPose = ENUM_VALUE_TYPE(8)
 Submit_TextureWithDepth = ENUM_VALUE_TYPE(16)
+Submit_TextureWithPoseAndDepth = ENUM_VALUE_TYPE(24)
 Submit_FrameDiscontinuity = ENUM_VALUE_TYPE(32)
 Submit_VulkanTextureWithArrayData = ENUM_VALUE_TYPE(64)
 Submit_GlArrayTexture = ENUM_VALUE_TYPE(128)
 Submit_IsEgl = ENUM_VALUE_TYPE(256)
+Submit_TextureWithMotion = ENUM_VALUE_TYPE(536)
 Submit_Reserved2 = ENUM_VALUE_TYPE(32768)
 Submit_Reserved3 = ENUM_VALUE_TYPE(65536)
 Submit_Reserved4 = ENUM_VALUE_TYPE(131072)
 Submit_Reserved5 = ENUM_VALUE_TYPE(262144)
+Submit_Reserved6 = ENUM_VALUE_TYPE(524288)
+Submit_Reserved7 = ENUM_VALUE_TYPE(1048576)
+Submit_Reserved8 = ENUM_VALUE_TYPE(2097152)
 
 EVRState = ENUM_TYPE
 VRState_Undefined = ENUM_VALUE_TYPE(-1)
@@ -843,19 +898,19 @@ VREvent_Modal_Cancel = ENUM_VALUE_TYPE(257)
 VREvent_MouseMove = ENUM_VALUE_TYPE(300)
 VREvent_MouseButtonDown = ENUM_VALUE_TYPE(301)
 VREvent_MouseButtonUp = ENUM_VALUE_TYPE(302)
-VREvent_FocusEnter = ENUM_VALUE_TYPE(303)
-VREvent_FocusLeave = ENUM_VALUE_TYPE(304)
+VREvent_MouseEnter = ENUM_VALUE_TYPE(303)
+VREvent_MouseLeave = ENUM_VALUE_TYPE(304)
 VREvent_ScrollDiscrete = ENUM_VALUE_TYPE(305)
 VREvent_TouchPadMove = ENUM_VALUE_TYPE(306)
-VREvent_OverlayFocusChanged = ENUM_VALUE_TYPE(307)
+VREvent_OverlayMouseFocusChanged = ENUM_VALUE_TYPE(307)
 VREvent_ReloadOverlays = ENUM_VALUE_TYPE(308)
 VREvent_ScrollSmooth = ENUM_VALUE_TYPE(309)
 VREvent_LockMousePosition = ENUM_VALUE_TYPE(310)
 VREvent_UnlockMousePosition = ENUM_VALUE_TYPE(311)
-VREvent_InputFocusCaptured = ENUM_VALUE_TYPE(400)
-VREvent_InputFocusReleased = ENUM_VALUE_TYPE(401)
+VREvent_VRInputFocusCaptured_DEPRECATED = ENUM_VALUE_TYPE(400)
+VREvent_VRInputFocusReleased_DEPRECATED = ENUM_VALUE_TYPE(401)
 VREvent_SceneApplicationChanged = ENUM_VALUE_TYPE(404)
-VREvent_InputFocusChanged = ENUM_VALUE_TYPE(406)
+VREvent_VRInputFocusChanged = ENUM_VALUE_TYPE(406)
 VREvent_SceneApplicationUsingWrongGraphicsAdapter = ENUM_VALUE_TYPE(408)
 VREvent_ActionBindingReloaded = ENUM_VALUE_TYPE(409)
 VREvent_HideRenderModels = ENUM_VALUE_TYPE(410)
@@ -872,13 +927,10 @@ VREvent_ResetDashboard = ENUM_VALUE_TYPE(506)
 VREvent_ImageLoaded = ENUM_VALUE_TYPE(508)
 VREvent_ShowKeyboard = ENUM_VALUE_TYPE(509)
 VREvent_HideKeyboard = ENUM_VALUE_TYPE(510)
-VREvent_OverlayGamepadFocusGained = ENUM_VALUE_TYPE(511)
-VREvent_OverlayGamepadFocusLost = ENUM_VALUE_TYPE(512)
 VREvent_OverlaySharedTextureChanged = ENUM_VALUE_TYPE(513)
 VREvent_ScreenshotTriggered = ENUM_VALUE_TYPE(516)
 VREvent_ImageFailed = ENUM_VALUE_TYPE(517)
 VREvent_DashboardOverlayCreated = ENUM_VALUE_TYPE(518)
-VREvent_SwitchGamepadFocus = ENUM_VALUE_TYPE(519)
 VREvent_RequestScreenshot = ENUM_VALUE_TYPE(520)
 VREvent_ScreenshotTaken = ENUM_VALUE_TYPE(521)
 VREvent_ScreenshotFailed = ENUM_VALUE_TYPE(522)
@@ -897,16 +949,16 @@ VREvent_OverlayClosed = ENUM_VALUE_TYPE(534)
 VREvent_DashboardThumbChanged = ENUM_VALUE_TYPE(535)
 VREvent_DesktopMightBeVisible = ENUM_VALUE_TYPE(536)
 VREvent_DesktopMightBeHidden = ENUM_VALUE_TYPE(537)
-VREvent_MutualSteamCapabilitiesChanged = ENUM_VALUE_TYPE(538)
+VREvent_CapabilitiesChanged = ENUM_VALUE_TYPE(538)
 VREvent_OverlayCreated = ENUM_VALUE_TYPE(539)
 VREvent_OverlayDestroyed = ENUM_VALUE_TYPE(540)
+VREvent_OverlayNameChanged = ENUM_VALUE_TYPE(544)
 VREvent_TrackingRecordingStarted = ENUM_VALUE_TYPE(541)
 VREvent_TrackingRecordingStopped = ENUM_VALUE_TYPE(542)
 VREvent_SetTrackingRecordingPath = ENUM_VALUE_TYPE(543)
-VREvent_Reserved_0560 = ENUM_VALUE_TYPE(560)
-VREvent_Reserved_0561 = ENUM_VALUE_TYPE(561)
 VREvent_Reserved_0562 = ENUM_VALUE_TYPE(562)
 VREvent_Reserved_0563 = ENUM_VALUE_TYPE(563)
+VREvent_Reserved_0564 = ENUM_VALUE_TYPE(564)
 VREvent_Notification_Shown = ENUM_VALUE_TYPE(600)
 VREvent_Notification_Hidden = ENUM_VALUE_TYPE(601)
 VREvent_Notification_BeginInteraction = ENUM_VALUE_TYPE(602)
@@ -918,6 +970,7 @@ VREvent_DriverRequestedQuit = ENUM_VALUE_TYPE(704)
 VREvent_RestartRequested = ENUM_VALUE_TYPE(705)
 VREvent_InvalidateSwapTextureSets = ENUM_VALUE_TYPE(706)
 VREvent_RequestDisconnectWirelessHMD = ENUM_VALUE_TYPE(707)
+VREvent_ReloadShaders = ENUM_VALUE_TYPE(708)
 VREvent_ChaperoneDataHasChanged = ENUM_VALUE_TYPE(800)
 VREvent_ChaperoneUniverseHasChanged = ENUM_VALUE_TYPE(801)
 VREvent_ChaperoneTempDataHasChanged = ENUM_VALUE_TYPE(802)
@@ -930,7 +983,15 @@ VREvent_StandingZeroPoseReset = ENUM_VALUE_TYPE(808)
 VREvent_Reserved_0809 = ENUM_VALUE_TYPE(809)
 VREvent_Reserved_0810 = ENUM_VALUE_TYPE(810)
 VREvent_Reserved_0811 = ENUM_VALUE_TYPE(811)
+VREvent_Reserved_0812 = ENUM_VALUE_TYPE(812)
+VREvent_Reserved_0813 = ENUM_VALUE_TYPE(813)
+VREvent_Reserved_0814 = ENUM_VALUE_TYPE(814)
+VREvent_Reserved_0815 = ENUM_VALUE_TYPE(815)
+VREvent_Reserved_0816 = ENUM_VALUE_TYPE(816)
 VREvent_AudioSettingsHaveChanged = ENUM_VALUE_TYPE(820)
+VREvent_Reserved_0825 = ENUM_VALUE_TYPE(825)
+VREvent_Reserved_0830 = ENUM_VALUE_TYPE(830)
+VREvent_Reserved_0831 = ENUM_VALUE_TYPE(831)
 VREvent_BackgroundSettingHasChanged = ENUM_VALUE_TYPE(850)
 VREvent_CameraSettingsHaveChanged = ENUM_VALUE_TYPE(851)
 VREvent_ReprojectionSettingHasChanged = ENUM_VALUE_TYPE(852)
@@ -954,6 +1015,8 @@ VREvent_GpuSpeedSectionSettingChanged = ENUM_VALUE_TYPE(869)
 VREvent_WindowsMRSectionSettingChanged = ENUM_VALUE_TYPE(870)
 VREvent_OtherSectionSettingChanged = ENUM_VALUE_TYPE(871)
 VREvent_AnyDriverSettingsChanged = ENUM_VALUE_TYPE(872)
+VREvent_Reserved_0873 = ENUM_VALUE_TYPE(873)
+VREvent_Reserved_0874 = ENUM_VALUE_TYPE(874)
 VREvent_StatusUpdate = ENUM_VALUE_TYPE(900)
 VREvent_WebInterface_InstallDriverCompleted = ENUM_VALUE_TYPE(950)
 VREvent_MCImageUpdated = ENUM_VALUE_TYPE(1000)
@@ -979,6 +1042,7 @@ VREvent_Compositor_OutOfVideoMemory = ENUM_VALUE_TYPE(1417)
 VREvent_Compositor_DisplayModeNotSupported = ENUM_VALUE_TYPE(1418)
 VREvent_Compositor_StageOverrideReady = ENUM_VALUE_TYPE(1419)
 VREvent_Compositor_RequestDisconnectReconnect = ENUM_VALUE_TYPE(1420)
+VREvent_Compositor_StageOverrideCleared = ENUM_VALUE_TYPE(1421)
 VREvent_TrackedCamera_StartVideoStream = ENUM_VALUE_TYPE(1500)
 VREvent_TrackedCamera_StopVideoStream = ENUM_VALUE_TYPE(1501)
 VREvent_TrackedCamera_PauseVideoStream = ENUM_VALUE_TYPE(1502)
@@ -1180,7 +1244,14 @@ VRApplication_OpenXRScene = ENUM_VALUE_TYPE(10)
 VRApplication_OpenXROverlay = ENUM_VALUE_TYPE(11)
 VRApplication_Prism = ENUM_VALUE_TYPE(12)
 VRApplication_RoomView = ENUM_VALUE_TYPE(13)
-VRApplication_Max = ENUM_VALUE_TYPE(14)
+VRApplication_RuntimeInformation = ENUM_VALUE_TYPE(14)
+VRApplication_Max = ENUM_VALUE_TYPE(15)
+
+EVRPlatformFamily = ENUM_TYPE
+VRPlatform_Unknown = ENUM_VALUE_TYPE(0)
+VRPlatform_Windows = ENUM_VALUE_TYPE(1)
+VRPlatform_Linux = ENUM_VALUE_TYPE(2)
+VRPlatform_Android = ENUM_VALUE_TYPE(3)
 
 EVRFirmwareError = ENUM_TYPE
 VRFirmwareError_None = ENUM_VALUE_TYPE(0)
@@ -1277,6 +1348,9 @@ VRInitError_Init_VRDashboardCopyFailed = ENUM_VALUE_TYPE(164)
 VRInitError_Init_VRDashboardTokenFailure = ENUM_VALUE_TYPE(165)
 VRInitError_Init_VRDashboardEnvironmentFailure = ENUM_VALUE_TYPE(166)
 VRInitError_Init_VRDashboardPathFailure = ENUM_VALUE_TYPE(167)
+VRInitError_Init_InstallationTooOld = ENUM_VALUE_TYPE(168)
+VRInitError_Init_ClientVersionAlreadyProvided = ENUM_VALUE_TYPE(169)
+VRInitError_Init_NotAvailableToRuntimeInformationApps = ENUM_VALUE_TYPE(171)
 VRInitError_Driver_Failed = ENUM_VALUE_TYPE(200)
 VRInitError_Driver_Unknown = ENUM_VALUE_TYPE(201)
 VRInitError_Driver_HmdUnknown = ENUM_VALUE_TYPE(202)
@@ -1292,6 +1366,7 @@ VRInitError_Driver_HmdDisplayMirrored = ENUM_VALUE_TYPE(212)
 VRInitError_Driver_HmdDisplayNotFoundLaptop = ENUM_VALUE_TYPE(213)
 VRInitError_Driver_PeerDriverNotInstalled = ENUM_VALUE_TYPE(214)
 VRInitError_Driver_WirelessHmdNotConnected = ENUM_VALUE_TYPE(215)
+VRInitError_Driver_WirelessHmdNotConnectedAndNoSteam = ENUM_VALUE_TYPE(216)
 VRInitError_IPC_ServerInitFailed = ENUM_VALUE_TYPE(300)
 VRInitError_IPC_ConnectFailed = ENUM_VALUE_TYPE(301)
 VRInitError_IPC_SharedStateInitFailed = ENUM_VALUE_TYPE(302)
@@ -1422,6 +1497,12 @@ VRInitError_VendorSpecific_HmdFound_UserDataError = ENUM_VALUE_TYPE(1112)
 VRInitError_VendorSpecific_HmdFound_ConfigFailedSanityCheck = ENUM_VALUE_TYPE(1113)
 VRInitError_VendorSpecific_OculusRuntimeBadInstall = ENUM_VALUE_TYPE(1114)
 VRInitError_VendorSpecific_HmdFound_UnexpectedConfiguration_1 = ENUM_VALUE_TYPE(1115)
+VRInitError_VendorSpecific_Oasis_UnlockRequired = ENUM_VALUE_TYPE(1150)
+VRInitError_VendorSpecific_VRLink_OutdatedDriverMESA = ENUM_VALUE_TYPE(1200)
+VRInitError_VendorSpecific_VRLink_OutdatedDriverNVIDIA = ENUM_VALUE_TYPE(1201)
+VRInitError_VendorSpecific_VRLink_NoVideoSupport = ENUM_VALUE_TYPE(1202)
+VRInitError_VendorSpecific_VRLink_NoAdapterFound = ENUM_VALUE_TYPE(1203)
+VRInitError_VendorSpecific_VRLink_NoEncoderSupport = ENUM_VALUE_TYPE(1204)
 VRInitError_Steam_SteamInstallationNotFound = ENUM_VALUE_TYPE(2000)
 VRInitError_LastError = ENUM_VALUE_TYPE(2001)
 
@@ -1491,6 +1572,15 @@ OffScale_GyroX = ENUM_VALUE_TYPE(8)
 OffScale_GyroY = ENUM_VALUE_TYPE(16)
 OffScale_GyroZ = ENUM_VALUE_TYPE(32)
 
+EVRDistortionChannel = ENUM_TYPE
+DistortionChannel_Red = ENUM_VALUE_TYPE(0)
+DistortionChannel_Green = ENUM_VALUE_TYPE(1)
+DistortionChannel_Blue = ENUM_VALUE_TYPE(2)
+DistortionChannel_InverseRed = ENUM_VALUE_TYPE(3)
+DistortionChannel_InverseGreen = ENUM_VALUE_TYPE(4)
+DistortionChannel_InverseBlue = ENUM_VALUE_TYPE(5)
+DistortionChannel_Count = ENUM_VALUE_TYPE(6)
+
 EVRApplicationError = ENUM_TYPE
 VRApplicationError_None = ENUM_VALUE_TYPE(0)
 VRApplicationError_AppKeyAlreadyExists = ENUM_VALUE_TYPE(100)
@@ -1509,6 +1599,7 @@ VRApplicationError_OldApplicationQuitting = ENUM_VALUE_TYPE(112)
 VRApplicationError_TransitionAborted = ENUM_VALUE_TYPE(113)
 VRApplicationError_IsTemplate = ENUM_VALUE_TYPE(114)
 VRApplicationError_SteamVRIsExiting = ENUM_VALUE_TYPE(115)
+VRApplicationError_WaitingForChaperone = ENUM_VALUE_TYPE(116)
 VRApplicationError_BufferTooSmall = ENUM_VALUE_TYPE(200)
 VRApplicationError_PropertyNotSet = ENUM_VALUE_TYPE(201)
 VRApplicationError_UnknownProperty = ENUM_VALUE_TYPE(202)
@@ -1535,6 +1626,7 @@ VRApplicationProperty_IsInternal_Bool = ENUM_VALUE_TYPE(63)
 VRApplicationProperty_WantsCompositorPauseInStandby_Bool = ENUM_VALUE_TYPE(64)
 VRApplicationProperty_IsHidden_Bool = ENUM_VALUE_TYPE(65)
 VRApplicationProperty_LastLaunchTime_Uint64 = ENUM_VALUE_TYPE(70)
+VRApplicationProperty_PlatformFamily_Uint64 = ENUM_VALUE_TYPE(71)
 
 EVRSceneApplicationState = ENUM_TYPE
 EVRSceneApplicationState_None = ENUM_VALUE_TYPE(0)
@@ -1631,6 +1723,7 @@ VROverlayTransform_Subview = ENUM_VALUE_TYPE(9)
 
 VROverlayFlags = ENUM_TYPE
 VROverlayFlags_NoDashboardTab = ENUM_VALUE_TYPE(8)
+VROverlayFlags_Reserved_4 = ENUM_VALUE_TYPE(16)
 VROverlayFlags_SendVRDiscreteScrollEvents = ENUM_VALUE_TYPE(64)
 VROverlayFlags_SendVRTouchpadEvents = ENUM_VALUE_TYPE(128)
 VROverlayFlags_ShowTouchPadScrollWheel = ENUM_VALUE_TYPE(256)
@@ -1654,6 +1747,8 @@ VROverlayFlags_EnableControlBarClose = ENUM_VALUE_TYPE(33554432)
 VROverlayFlags_MinimalControlBar = ENUM_VALUE_TYPE(67108864)
 VROverlayFlags_EnableClickStabilization = ENUM_VALUE_TYPE(134217728)
 VROverlayFlags_MultiCursor = ENUM_VALUE_TYPE(268435456)
+VROverlayFlags_NoBackside = ENUM_VALUE_TYPE(536870912)
+VROverlayFlags_Reserved_30 = ENUM_VALUE_TYPE(1073741824)
 
 VRMessageOverlayResponse = ENUM_TYPE
 VRMessageOverlayResponse_ButtonPress_0 = ENUM_VALUE_TYPE(0)
@@ -1756,7 +1851,7 @@ EVRInputStringBits = ENUM_TYPE
 VRInputString_Hand = ENUM_VALUE_TYPE(1)
 VRInputString_ControllerType = ENUM_VALUE_TYPE(2)
 VRInputString_InputSource = ENUM_VALUE_TYPE(4)
-VRInputString_All = ENUM_VALUE_TYPE(-1)
+VRInputString_All = ENUM_VALUE_TYPE(4294967295)
 
 EIOBufferError = ENUM_TYPE
 IOBuffer_Success = ENUM_VALUE_TYPE(0)
@@ -1775,6 +1870,26 @@ IOBufferMode_Create = ENUM_VALUE_TYPE(512)
 EVRDebugError = ENUM_TYPE
 VRDebugError_Success = ENUM_VALUE_TYPE(0)
 VRDebugError_BadParameter = ENUM_VALUE_TYPE(1)
+
+EVRVulkanInstanceRequirementType = ENUM_TYPE
+VulkanInstanceRequirementType_Required = ENUM_VALUE_TYPE(0)
+VulkanInstanceRequirementType_RequiredIfAvailable = ENUM_VALUE_TYPE(1)
+
+EVRVulkanDeviceRequirementType = ENUM_TYPE
+VulkanDeviceRequirementType_Required = ENUM_VALUE_TYPE(0)
+VulkanDeviceRequirementType_RequiredIfAvailable = ENUM_VALUE_TYPE(1)
+
+# Compatibility aliases for renamed/removed upstream constants
+VREvent_FocusEnter = VREvent_MouseEnter
+VREvent_FocusLeave = VREvent_MouseLeave
+VREvent_OverlayFocusChanged = VREvent_OverlayMouseFocusChanged
+VREvent_InputFocusCaptured = VREvent_VRInputFocusCaptured_DEPRECATED
+VREvent_InputFocusReleased = VREvent_VRInputFocusReleased_DEPRECATED
+VREvent_InputFocusChanged = VREvent_VRInputFocusChanged
+VREvent_MutualSteamCapabilitiesChanged = VREvent_CapabilitiesChanged
+VREvent_OverlayGamepadFocusGained = ENUM_VALUE_TYPE(511)
+VREvent_OverlayGamepadFocusLost = ENUM_VALUE_TYPE(512)
+VREvent_SwitchGamepadFocus = ENUM_VALUE_TYPE(519)
 
 
 ###################
@@ -1973,6 +2088,8 @@ class VREyeTrackingData_t(Structure):
         ("bTracked", openvr_bool),
         ("vGazeOrigin", HmdVector3_t),
         ("vGazeTarget", HmdVector3_t),
+        ("flEyeOpenness", c_float * 2),
+        ("bEyeOpennessValid", openvr_bool),
     ]
 
 
@@ -2037,6 +2154,19 @@ class VRTextureWithDepth_t(Texture_t):
 class VRTextureWithPoseAndDepth_t(VRTextureWithPose_t):
     _fields_ = [
         ("depth", VRTextureDepthInfo_t),
+    ]
+
+
+class VRTextureMotionInfo_t(Structure):
+    _fields_ = [
+        ("handle", c_void_p),
+        ("mDeltaPose", HmdMatrix34_t),
+    ]
+
+
+class VRTextureWithMotion_t(VRTextureWithPoseAndDepth_t):
+    _fields_ = [
+        ("motion", VRTextureMotionInfo_t),
     ]
 
 
@@ -2229,7 +2359,7 @@ class VREvent_Ipd_t(Structure):
 
 class VREvent_Chaperone_t(Structure):
     _fields_ = [
-        ("m_nPreviousUniverse", c_uint64),
+        ("m_nPreviousUniverse_deprecated", c_uint64),
         ("m_nCurrentUniverse", c_uint64),
     ]
 
@@ -2256,6 +2386,13 @@ class VREvent_PerformanceTest_t(Structure):
 class VREvent_SeatedZeroPoseReset_t(Structure):
     _fields_ = [
         ("bResetBySystemMenu", openvr_bool),
+        ("bResetManually", openvr_bool),
+    ]
+
+
+class VREvent_StandingZeroPoseReset_t(Structure):
+    _fields_ = [
+        ("bResetManually", openvr_bool),
     ]
 
 
@@ -2380,6 +2517,13 @@ class VREvent_AudioMuteControl_t(Structure):
     ]
 
 
+class VREvent_Capabilities_t(Structure):
+    _fields_ = [
+        ("bLocalChanged", openvr_bool),
+        ("bRemoteChanged", openvr_bool),
+    ]
+
+
 class VREvent_Data_t(Union):
     _fields_ = [
         ("reserved", VREvent_Reserved_t),
@@ -2396,6 +2540,7 @@ class VREvent_Data_t(Union):
         ("performanceTest", VREvent_PerformanceTest_t),
         ("touchPadMove", VREvent_TouchPadMove_t),
         ("seatedZeroPoseReset", VREvent_SeatedZeroPoseReset_t),
+        ("standingZeroPoseReset", VREvent_StandingZeroPoseReset_t),
         ("screenshot", VREvent_Screenshot_t),
         ("screenshotProgress", VREvent_ScreenshotProgress_t),
         ("applicationLaunch", VREvent_ApplicationLaunch_t),
@@ -2413,6 +2558,7 @@ class VREvent_Data_t(Union):
         ("hdcpError", VREvent_HDCPError_t),
         ("audioVolumeControl", VREvent_AudioVolumeControl_t),
         ("audioMuteControl", VREvent_AudioMuteControl_t),
+        ("capabilities", VREvent_Capabilities_t),
     ]
 
 
@@ -2556,6 +2702,13 @@ class ImuSample_t(Structure):
         ("vAccel", HmdVector3d_t),
         ("vGyro", HmdVector3d_t),
         ("unOffScaleFlags", c_uint32),
+    ]
+
+
+class DistortionCoordinate_t(Structure):
+    _fields_ = [
+        ("u", c_float),
+        ("v", c_float),
     ]
 
 
@@ -2849,6 +3002,7 @@ class COpenVRContext(object):
         self.m_pVRDebug = None
         self.m_pVRNotifications = None
         self.m_pVRIPCResourceManagerClient = None
+        self.m_pVRRuntimeInformation = None
 
     def checkClear(self):
         global _vr_token
@@ -2878,6 +3032,7 @@ class COpenVRContext(object):
         self.m_pVRDebug = None
         self.m_pVRNotifications = None
         self.m_pVRIPCResourceManagerClient = None
+        self.m_pVRRuntimeInformation = None
 
     def VRSystem(self):
         self.checkClear()
@@ -3005,6 +3160,12 @@ class COpenVRContext(object):
             self.m_pVRIPCResourceManagerClient = IVRIPCResourceManagerClient()
         return self.m_pVRIPCResourceManagerClient
 
+    def VRRuntimeInformation(self):
+        self.checkClear()
+        if self.m_pVRRuntimeInformation is None:
+            self.m_pVRRuntimeInformation = IVRRuntimeInformation()
+        return self.m_pVRRuntimeInformation
+
 
 # Globals for context management
 _vr_token = None
@@ -3095,12 +3256,17 @@ def VRIPCResourceManager():
     return _internal_module_context.VRIPCResourceManager()
 
 
+def VRRuntimeInformation():
+    return _internal_module_context.VRRuntimeInformation()
+
+
 class IVRSystem_FnTable(Structure):
     _fields_ = [
         ("getRecommendedRenderTargetSize", OPENVR_FNTABLE_CALLTYPE(None, POINTER(c_uint32), POINTER(c_uint32))),
         ("getProjectionMatrix", OPENVR_FNTABLE_CALLTYPE(HmdMatrix44_t, EVREye, c_float, c_float)),
         ("getProjectionRaw", OPENVR_FNTABLE_CALLTYPE(None, EVREye, POINTER(c_float), POINTER(c_float), POINTER(c_float), POINTER(c_float))),
         ("computeDistortion", OPENVR_FNTABLE_CALLTYPE(openvr_bool, EVREye, c_float, c_float, POINTER(DistortionCoordinates_t))),
+        ("computeDistortionSet", OPENVR_FNTABLE_CALLTYPE(openvr_bool, EVREye, EVRDistortionChannel, openvr_bool, c_uint32, POINTER(DistortionCoordinate_t), POINTER(DistortionCoordinate_t))),
         ("getEyeToHeadTransform", OPENVR_FNTABLE_CALLTYPE(HmdMatrix34_t, EVREye)),
         ("getTimeSinceLastVsync", OPENVR_FNTABLE_CALLTYPE(openvr_bool, POINTER(c_float), POINTER(c_uint64))),
         ("getD3D9AdapterIndex", OPENVR_FNTABLE_CALLTYPE(c_int32)),
@@ -3131,6 +3297,8 @@ class IVRSystem_FnTable(Structure):
         ("pollNextEventWithPoseAndOverlays", OPENVR_FNTABLE_CALLTYPE(openvr_bool, ETrackingUniverseOrigin, POINTER(VREvent_t), c_uint32, POINTER(TrackedDevicePose_t), POINTER(VROverlayHandle_t))),
         ("getEventTypeNameFromEnum", OPENVR_FNTABLE_CALLTYPE(c_char_p, EVREventType)),
         ("getHiddenAreaMesh", OPENVR_FNTABLE_CALLTYPE(HiddenAreaMesh_t, EVREye, EHiddenAreaMeshType)),
+        ("getEyeTrackedFoveationCenter", OPENVR_FNTABLE_CALLTYPE(openvr_bool, POINTER(HmdVector2_t), POINTER(HmdVector2_t))),
+        ("getEyeTrackedFoveationCenterForProjection", OPENVR_FNTABLE_CALLTYPE(openvr_bool, POINTER(HmdMatrix44_t), POINTER(HmdVector2_t))),
         ("getControllerState", OPENVR_FNTABLE_CALLTYPE(openvr_bool, TrackedDeviceIndex_t, POINTER(VRControllerState_t), c_uint32)),
         ("getControllerStateWithPose", OPENVR_FNTABLE_CALLTYPE(openvr_bool, ETrackingUniverseOrigin, TrackedDeviceIndex_t, POINTER(VRControllerState_t), c_uint32, POINTER(TrackedDevicePose_t))),
         ("triggerHapticPulse", OPENVR_FNTABLE_CALLTYPE(None, TrackedDeviceIndex_t, c_uint32, c_ushort)),
@@ -3144,6 +3312,7 @@ class IVRSystem_FnTable(Structure):
         ("acknowledgeQuit_Exiting", OPENVR_FNTABLE_CALLTYPE(None)),
         ("getAppContainerFilePaths", OPENVR_FNTABLE_CALLTYPE(c_uint32, c_char_p, c_uint32)),
         ("getRuntimeVersion", OPENVR_FNTABLE_CALLTYPE(c_char_p)),
+        ("setSDKVersion", OPENVR_FNTABLE_CALLTYPE(EVRInitError, c_uint32, c_uint32, c_uint32)),
     ]
 
 
@@ -3195,6 +3364,27 @@ class IVRSystem(object):
         distortionCoordinates = DistortionCoordinates_t()
         result = fn(eye, u, v, byref(distortionCoordinates))
         return result, distortionCoordinates
+
+    def computeDistortionSet(self, eye, channel, asNormalizedDeviceCoordinates, input):
+        """
+    Gets the result of the distortion functions for the specified eye and set of input UVs.
+    nNumCoordinates must be the number of elements of pInput and pOutput.
+    Returns true for success. Otherwise, returns false, and distortion coordinates are not suitable.
+    """
+        fn = self.function_table.computeDistortionSet
+        coords = [
+            item if isinstance(item, DistortionCoordinate_t)
+            else DistortionCoordinate_t(item[0], item[1])
+            for item in input
+        ]
+        inputArray = (DistortionCoordinate_t * len(coords))(*coords)
+        output = (DistortionCoordinate_t * len(coords))()
+        result = fn(
+            eye, channel, asNormalizedDeviceCoordinates, len(coords),
+            byref(inputArray[0]) if coords else None,
+            byref(output[0]) if coords else None,
+        )
+        return result, output
 
     def getEyeToHeadTransform(self, eye):
         """
@@ -3543,6 +3733,29 @@ class IVRSystem(object):
         result = fn(eye, type_)
         return result
 
+    def getEyeTrackedFoveationCenter(self):
+        """
+        Provides per-eye NDC foveation centers based on eye tracking, using the projection matrices accessible
+        from IVRSystem::GetProjectionMatrix(...). Returns true if these NDC points are valid; false otherwise.
+        This API will return false on systems that do not have an eye tracker, or may transiently return false if a
+        system's eye tracker reports that eye tracking is invalid.
+        """
+        fn = self.function_table.getEyeTrackedFoveationCenter
+        ndcLeft = HmdVector2_t()
+        ndcRight = HmdVector2_t()
+        result = fn(byref(ndcLeft), byref(ndcRight))
+        return result, ndcLeft, ndcRight
+
+    def getEyeTrackedFoveationCenterForProjection(self, projMat):
+        """
+        A variant of GetEyeTrackedFoveationCenter(...), where the caller specifies the projection matrix to use.
+        Use this if you need a foveation center for a projection matrix other than what is returned from IVRSystem::GetProjectionMatrix(...).
+        """
+        fn = self.function_table.getEyeTrackedFoveationCenterForProjection
+        ndc = HmdVector2_t()
+        result = fn(byref(projMat), byref(ndc))
+        return result, ndc
+
     def getControllerState(self, controllerDeviceIndex):
         """
         Fills the supplied struct with the current state of the controller. Returns false if the controller index
@@ -3667,6 +3880,12 @@ class IVRSystem(object):
         result = fn()
         return result.decode('utf-8')
 
+    def setSDKVersion(self, versionMajor, versionMinor, versionBuild) -> None:
+        """Tells the SteamVR runtime which version of the SDK our client was compiled against."""
+        fn = self.function_table.setSDKVersion
+        error = fn(versionMajor, versionMinor, versionBuild)
+        openvr.error_code.InitError.check_error_value(error)
+
 
 class IVRApplications_FnTable(Structure):
     _fields_ = [
@@ -3699,6 +3918,7 @@ class IVRApplications_FnTable(Structure):
         ("performApplicationPrelaunchCheck", OPENVR_FNTABLE_CALLTYPE(EVRApplicationError, c_char_p)),
         ("getSceneApplicationStateNameFromEnum", OPENVR_FNTABLE_CALLTYPE(c_char_p, EVRSceneApplicationState)),
         ("launchInternalProcess", OPENVR_FNTABLE_CALLTYPE(EVRApplicationError, c_char_p, c_char_p, c_char_p)),
+        ("registerSubprocess", OPENVR_FNTABLE_CALLTYPE(EVRApplicationError, c_uint32)),
         ("getCurrentSceneProcessId", OPENVR_FNTABLE_CALLTYPE(c_uint32)),
     ]
 
@@ -3984,6 +4204,7 @@ class IVRApplications(object):
         What the caller should do about these failures depends on the failure:
           VRApplicationError_OldApplicationQuitting - An existing application has been told to quit. Wait for a VREvent_ProcessQuit
                                                       and try again.
+          VRApplicationError_WaitingForChaperone    - Room setup is in progress. Wait for VREvent_ChaperoneRoomSetupCommitted and try again.
           VRApplicationError_ApplicationAlreadyStarting - This application is already starting. This is a permanent failure.
           VRApplicationError_LaunchInProgress         - A different application is already starting. This is a permanent failure.
           VRApplicationError_None                   - Go ahead and launch. Everything is clear.
@@ -4016,6 +4237,16 @@ class IVRApplications(object):
         if workingDirectory is not None:
             workingDirectory = bytes(workingDirectory, encoding='utf-8')
         error = fn(binaryPath, arguments, workingDirectory)
+        openvr.error_code.ApplicationError.check_error_value(error)
+
+    def registerSubprocess(self, pid) -> None:
+        """
+        Registers a new subprocess launched by the calling application. This
+        suppresses all application transition UI and automatically identifies the new process
+        as part of the same application. On success the calling process should exit immediately.
+        """
+        fn = self.function_table.registerSubprocess
+        error = fn(pid)
         openvr.error_code.ApplicationError.check_error_value(error)
 
     def getCurrentSceneProcessId(self):
@@ -4289,7 +4520,7 @@ class IVRChaperone(object):
 
 class IVRChaperoneSetup_FnTable(Structure):
     _fields_ = [
-        ("commitWorkingCopy", OPENVR_FNTABLE_CALLTYPE(openvr_bool, EChaperoneConfigFile)),
+        ("commitWorkingCopy", OPENVR_FNTABLE_CALLTYPE(openvr_bool, EChaperoneConfigFile, openvr_bool)),
         ("revertWorkingCopy", OPENVR_FNTABLE_CALLTYPE(None)),
         ("getWorkingPlayAreaSize", OPENVR_FNTABLE_CALLTYPE(openvr_bool, POINTER(c_float), POINTER(c_float))),
         ("getWorkingPlayAreaRect", OPENVR_FNTABLE_CALLTYPE(openvr_bool, POINTER(HmdQuad_t))),
@@ -4302,9 +4533,10 @@ class IVRChaperoneSetup_FnTable(Structure):
         ("setWorkingPerimeter", OPENVR_FNTABLE_CALLTYPE(None, POINTER(HmdVector2_t), c_uint32)),
         ("setWorkingSeatedZeroPoseToRawTrackingPose", OPENVR_FNTABLE_CALLTYPE(None, POINTER(HmdMatrix34_t))),
         ("setWorkingStandingZeroPoseToRawTrackingPose", OPENVR_FNTABLE_CALLTYPE(None, POINTER(HmdMatrix34_t))),
+        ("setWorkingSetupStandingZeroPoseToRawTrackingPose", OPENVR_FNTABLE_CALLTYPE(None, POINTER(HmdMatrix34_t))),
         ("reloadFromDisk", OPENVR_FNTABLE_CALLTYPE(None, EChaperoneConfigFile)),
         ("getLiveSeatedZeroPoseToRawTrackingPose", OPENVR_FNTABLE_CALLTYPE(openvr_bool, POINTER(HmdMatrix34_t))),
-        ("exportLiveToBuffer", OPENVR_FNTABLE_CALLTYPE(openvr_bool, c_char_p, POINTER(c_uint32))),
+        ("exportLiveToBuffer", OPENVR_FNTABLE_CALLTYPE(openvr_bool, c_char_p, POINTER(c_uint32), openvr_bool)),
         ("importFromBufferToWorking", OPENVR_FNTABLE_CALLTYPE(openvr_bool, c_char_p, c_uint32)),
         ("showWorkingSetPreview", OPENVR_FNTABLE_CALLTYPE(None)),
         ("hideWorkingSetPreview", OPENVR_FNTABLE_CALLTYPE(None)),
@@ -4330,10 +4562,14 @@ class IVRChaperoneSetup(object):
             raise OpenVRError("Error retrieving VR API for IVRChaperoneSetup")
         self.function_table = fn_table_ptr.contents
 
-    def commitWorkingCopy(self, configFile):
-        """Saves the current working copy to disk"""
+    def commitWorkingCopy(self, configFile, saveSetupStandingUsingStanding):
+        """
+        Saves the current working copy to disk   
+        /* Avoid setting bSaveSetupStandingUsingStanding = true, and use SetWorkingSetupStandingZeroPoseToRawTrackingPose to
+          set SetupStanding explicitly before committing the working copy
+        """
         fn = self.function_table.commitWorkingCopy
-        result = fn(configFile)
+        result = fn(configFile, saveSetupStandingUsingStanding)
         return result
 
     def revertWorkingCopy(self) -> None:
@@ -4427,7 +4663,7 @@ class IVRChaperoneSetup(object):
         fn(quadsBufferArg, quadsCount)
         return quadsBuffer
 
-    def setWorkingPerimeter(self, pointBuffer):
+    def setWorkingPerimeter(self, pointBuffer) -> None:
         """Sets the Collision Bounds in the working copy."""
         fn = self.function_table.setWorkingPerimeter
         if pointBuffer is None:
@@ -4441,7 +4677,6 @@ class IVRChaperoneSetup(object):
             pointBufferArg = byref(pointBuffer[0])
             pointCount = 1
         fn(pointBufferArg, pointCount)
-        return pointBuffer
 
     def setWorkingSeatedZeroPoseToRawTrackingPose(self, matSeatedZeroPoseToRawTrackingPose) -> None:
         """Sets the preferred seated position in the working copy."""
@@ -4452,6 +4687,11 @@ class IVRChaperoneSetup(object):
         """Sets the preferred standing position in the working copy."""
         fn = self.function_table.setWorkingStandingZeroPoseToRawTrackingPose
         fn(byref(matStandingZeroPoseToRawTrackingPose))
+
+    def setWorkingSetupStandingZeroPoseToRawTrackingPose(self, matSetupStandingZeroPoseToRawTrackingPose) -> None:
+        """Sets the preferred setup standing position in the working copy."""
+        fn = self.function_table.setWorkingSetupStandingZeroPoseToRawTrackingPose
+        fn(byref(matSetupStandingZeroPoseToRawTrackingPose))
 
     def reloadFromDisk(self, configFile) -> None:
         """Tear everything down and reload it from the file on disk"""
@@ -4465,14 +4705,20 @@ class IVRChaperoneSetup(object):
         result = fn(byref(seatedZeroPoseToRawTrackingPose))
         return result, seatedZeroPoseToRawTrackingPose
 
-    def exportLiveToBuffer(self):
+    def exportLiveToBuffer(self, saveSetupStandingUsingStanding):
+        """
+        Exports the current working copy to a buffer   
+        /* Avoid setting bSaveSetupStandingUsingStanding = true, and use SetWorkingSetupStandingZeroPoseToRawTrackingPose to
+          set SetupStanding explicitly before exporting the working copy
+        """
         fn = self.function_table.exportLiveToBuffer
-        bufferLength = fn(None, 0)
+        bufferLength = fn(None, 0, saveSetupStandingUsingStanding)
         buffer = ctypes.create_string_buffer(bufferLength)
-        fn(buffer, bufferLength)
+        fn(buffer, bufferLength, saveSetupStandingUsingStanding)
         return bytes(buffer.value).decode('utf-8')
 
     def importFromBufferToWorking(self, buffer: str, importFlags):
+        """Imports from a buffer to the current working"""
         fn = self.function_table.importFromBufferToWorking
         if buffer is not None:
             buffer = bytes(buffer, encoding='utf-8')
@@ -4921,7 +5167,7 @@ class IVRCompositor(object):
         sharedTextureHandle = glSharedTextureHandle_t()
         error = fn(eye, byref(textureId), byref(sharedTextureHandle))
         openvr.error_code.CompositorError.check_error_value(error)
-        return textureId, sharedTextureHandle
+        return textureId, sharedTextureHandle.value
 
     def releaseSharedGLTexture(self, textureId, sharedTextureHandle):
         fn = self.function_table.releaseSharedGLTexture
@@ -5028,6 +5274,7 @@ class IVRCompositor(object):
         Override the stage model used in the compositor to replace the grid.  RenderModelPath is a full path the an OBJ file to load.
         This file will be loaded asynchronously from disk and uploaded to the gpu by the runtime.  Once ready for rendering, the
         VREvent StageOverrideReady will be sent.  Use FadeToGrid to reveal.  Call ClearStageOverride to free the associated resources when finished.
+        If any scene app is running, this will only work if called by the scene app.
         """
         fn = self.function_table.setStageOverride_Async
         if renderModelPath is not None:
@@ -5255,6 +5502,7 @@ class IVROverlay_FnTable(Structure):
         ("isOverlayVisible", OPENVR_FNTABLE_CALLTYPE(openvr_bool, VROverlayHandle_t)),
         ("getTransformForOverlayCoordinates", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, VROverlayHandle_t, ETrackingUniverseOrigin, HmdVector2_t, POINTER(HmdMatrix34_t))),
         ("waitFrameSync", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, c_uint32)),
+        ("waitLatchSync", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, c_uint32)),
         ("pollNextOverlayEvent", OPENVR_FNTABLE_CALLTYPE(openvr_bool, VROverlayHandle_t, POINTER(VREvent_t), c_uint32)),
         ("getOverlayInputMethod", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, VROverlayHandle_t, POINTER(VROverlayInputMethod))),
         ("setOverlayInputMethod", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, VROverlayHandle_t, VROverlayInputMethod)),
@@ -5274,6 +5522,7 @@ class IVROverlay_FnTable(Structure):
         ("getOverlayTexture", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, VROverlayHandle_t, POINTER(c_void_p), c_void_p, POINTER(c_uint32), POINTER(c_uint32), POINTER(c_uint32), POINTER(ETextureType), POINTER(EColorSpace), POINTER(VRTextureBounds_t))),
         ("releaseNativeOverlayHandle", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, VROverlayHandle_t, c_void_p)),
         ("getOverlayTextureSize", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, VROverlayHandle_t, POINTER(c_uint32), POINTER(c_uint32))),
+        ("getOverlayLatchedTexture", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, VROverlayHandle_t, POINTER(SharedTextureHandle_t))),
         ("createDashboardOverlay", OPENVR_FNTABLE_CALLTYPE(EVROverlayError, c_char_p, c_char_p, POINTER(VROverlayHandle_t), POINTER(VROverlayHandle_t))),
         ("isDashboardVisible", OPENVR_FNTABLE_CALLTYPE(openvr_bool)),
         ("isActiveDashboardOverlay", OPENVR_FNTABLE_CALLTYPE(openvr_bool, VROverlayHandle_t)),
@@ -5717,8 +5966,20 @@ class IVROverlay(object):
         This function will block until the top of each frame, and can therefore be used to synchronize with the runtime's update rate.
         Note: In non-async mode, some signals may be dropped due to scene app performance, so passing a timeout of 1000/refresh rate
         may be useful depending on the overlay app's desired behavior.
+        Returns VROverlayError_TimedOut if the wait time exceeds the specified timeout.
         """
         fn = self.function_table.waitFrameSync
+        error = fn(timeoutMs)
+        openvr.error_code.OverlayError.check_error_value(error)
+
+    def waitLatchSync(self, timeoutMs) -> None:
+        """
+        This function will block until overlay textures are latched for rendering for a given vsync interval.
+        Call GetOverlayLatchedTexture to query the actual texture used for the signaled frame.
+        Returns VROverlayError_TimedOut if the wait time exceeds the specified timeout.
+        Steam Frame only.
+        """
+        fn = self.function_table.waitLatchSync
         error = fn(timeoutMs)
         openvr.error_code.OverlayError.check_error_value(error)
 
@@ -5901,6 +6162,14 @@ class IVROverlay(object):
         error = fn(overlayHandle, byref(width), byref(height))
         openvr.error_code.OverlayError.check_error_value(error)
         return width.value, height.value
+
+    def getOverlayLatchedTexture(self, overlayHandle):
+        """Get the most recent latched texture for an overlay, use in conjunction with WaitLatchSync"""
+        fn = self.function_table.getOverlayLatchedTexture
+        sharedHandle = SharedTextureHandle_t()
+        error = fn(overlayHandle, byref(sharedHandle))
+        openvr.error_code.OverlayError.check_error_value(error)
+        return sharedHandle.value
 
     def createDashboardOverlay(self, overlayKey: str, overlayFriendlyName: str):
         """Creates a dashboard overlay and returns its handle"""
@@ -6509,7 +6778,7 @@ class IVRTrackedCamera(object):
         handle = TrackedCameraHandle_t()
         error = fn(deviceIndex, byref(handle))
         openvr.error_code.TrackedCameraError.check_error_value(error)
-        return handle
+        return handle.value
 
     def releaseVideoStreamingService(self, trackedCamera) -> None:
         fn = self.function_table.releaseVideoStreamingService
@@ -6650,7 +6919,7 @@ class IVRScreenshots(object):
             vRFilename = bytes(vRFilename, encoding='utf-8')
         error = fn(byref(outScreenshotHandle), type_, previewFilename, vRFilename)
         openvr.error_code.ScreenshotError.check_error_value(error)
-        return outScreenshotHandle
+        return outScreenshotHandle.value
 
     def hookScreenshot(self, supportedTypes) -> None:
         """
@@ -6736,7 +7005,7 @@ class IVRScreenshots(object):
             vRFilename = bytes(vRFilename, encoding='utf-8')
         error = fn(byref(outScreenshotHandle), previewFilename, vRFilename)
         openvr.error_code.ScreenshotError.check_error_value(error)
-        return outScreenshotHandle
+        return outScreenshotHandle.value
 
     def submitScreenshot(self, screenshotHandle, type_, sourcePreviewFilename: str, sourceVRFilename: str) -> None:
         """
@@ -6868,6 +7137,8 @@ class IVRInput_FnTable(Structure):
         ("getSkeletalActionData", OPENVR_FNTABLE_CALLTYPE(EVRInputError, VRActionHandle_t, POINTER(InputSkeletalActionData_t), c_uint32)),
         ("getDominantHand", OPENVR_FNTABLE_CALLTYPE(EVRInputError, POINTER(ETrackedControllerRole))),
         ("setDominantHand", OPENVR_FNTABLE_CALLTYPE(EVRInputError, ETrackedControllerRole)),
+        ("getEyeTrackingDataRelativeToNow", OPENVR_FNTABLE_CALLTYPE(EVRInputError, VRActionHandle_t, ETrackingUniverseOrigin, c_float, POINTER(VREyeTrackingData_t), c_uint32)),
+        ("getEyeTrackingDataForNextFrame", OPENVR_FNTABLE_CALLTYPE(EVRInputError, VRActionHandle_t, ETrackingUniverseOrigin, POINTER(VREyeTrackingData_t), c_uint32)),
         ("getBoneCount", OPENVR_FNTABLE_CALLTYPE(EVRInputError, VRActionHandle_t, POINTER(c_uint32))),
         ("getBoneHierarchy", OPENVR_FNTABLE_CALLTYPE(EVRInputError, VRActionHandle_t, POINTER(BoneIndex_t), c_uint32)),
         ("getBoneName", OPENVR_FNTABLE_CALLTYPE(EVRInputError, VRActionHandle_t, BoneIndex_t, c_char_p, c_uint32)),
@@ -7040,6 +7311,30 @@ class IVRInput(object):
         fn = self.function_table.setDominantHand
         error = fn(dominantHand)
         openvr.error_code.InputError.check_error_value(error)
+
+    def getEyeTrackingDataRelativeToNow(self, action, origin, predictedSecondsFromNow: float):
+        """
+        Reads the state of an eye tracking action given its handle for the number of seconds relative to now.
+        This will generally be called with negative times from the fUpdateTime fields in other actions.
+        """
+        fn = self.function_table.getEyeTrackingDataRelativeToNow
+        eyeTrackingData = VREyeTrackingData_t()
+        eyeTrackingDataSize = sizeof(VREyeTrackingData_t)
+        error = fn(action, origin, predictedSecondsFromNow, byref(eyeTrackingData), eyeTrackingDataSize)
+        openvr.error_code.InputError.check_error_value(error)
+        return eyeTrackingData
+
+    def getEyeTrackingDataForNextFrame(self, action, origin):
+        """
+        Reads the state of an eye tracking action given its handle. The returned data will be for the frame
+        predicted by last call to IVRCompositor::WaitGetPoses().
+        """
+        fn = self.function_table.getEyeTrackingDataForNextFrame
+        eyeTrackingData = VREyeTrackingData_t()
+        eyeTrackingDataSize = sizeof(VREyeTrackingData_t)
+        error = fn(action, origin, byref(eyeTrackingData), eyeTrackingDataSize)
+        openvr.error_code.InputError.check_error_value(error)
+        return eyeTrackingData
 
     def getBoneCount(self, action):
         """Reads the number of bones in skeleton associated with the given action"""
@@ -7320,7 +7615,7 @@ class IVRIOBuffer(object):
         buffer = IOBufferHandle_t()
         error = fn(path, mode, elementSize, elements, byref(buffer))
         openvr.error_code.IOBufferError.check_error_value(error)
-        return buffer
+        return buffer.value
 
     def close(self, buffer) -> None:
         """closes a previously opened or created buffer"""
@@ -7514,7 +7809,7 @@ class IVRDebug(object):
 
 class IVRIPCResourceManagerClient_FnTable(Structure):
     _fields_ = [
-        ("newSharedVulkanImage", OPENVR_FNTABLE_CALLTYPE(openvr_bool, c_uint32, c_uint32, c_uint32, openvr_bool, openvr_bool, openvr_bool, c_uint32, c_uint32, POINTER(SharedTextureHandle_t))),
+        ("newSharedVulkanImage", OPENVR_FNTABLE_CALLTYPE(openvr_bool, c_uint32, c_uint32, c_uint32, openvr_bool, openvr_bool, openvr_bool, openvr_bool, openvr_bool, c_uint32, c_uint32, c_uint32, c_uint32, POINTER(SharedTextureHandle_t))),
         ("newSharedVulkanBuffer", OPENVR_FNTABLE_CALLTYPE(openvr_bool, c_uint32, c_uint32, POINTER(SharedTextureHandle_t))),
         ("newSharedVulkanSemaphore", OPENVR_FNTABLE_CALLTYPE(openvr_bool, openvr_bool, POINTER(SharedTextureHandle_t))),
         ("refResource", OPENVR_FNTABLE_CALLTYPE(openvr_bool, SharedTextureHandle_t, POINTER(c_uint64))),
@@ -7543,7 +7838,7 @@ class IVRIPCResourceManagerClient(object):
             raise OpenVRError("Error retrieving VR API for IVRIPCResourceManagerClient")
         self.function_table = fn_table_ptr.contents
 
-    def newSharedVulkanImage(self, imageFormat, width, height, renderable, mappable, computeAccess, mipLevels, arrayLayerCount):
+    def newSharedVulkanImage(self, imageFormat, width, height, renderable, mappable, depthStencil, computeAccess, mutable, mipLevels, arrayLayerCount, additionalVkCreateFlags, additionalVkUsageFlags):
         """
         Create a new tracked Vulkan Image
 
@@ -7551,22 +7846,22 @@ class IVRIPCResourceManagerClient(object):
         """
         fn = self.function_table.newSharedVulkanImage
         sharedHandle = SharedTextureHandle_t()
-        result = fn(imageFormat, width, height, renderable, mappable, computeAccess, mipLevels, arrayLayerCount, byref(sharedHandle))
-        return result, sharedHandle
+        result = fn(imageFormat, width, height, renderable, mappable, depthStencil, computeAccess, mutable, mipLevels, arrayLayerCount, additionalVkCreateFlags, additionalVkUsageFlags, byref(sharedHandle))
+        return result, sharedHandle.value
 
     def newSharedVulkanBuffer(self, size, usageFlags):
         """Create a new tracked Vulkan Buffer"""
         fn = self.function_table.newSharedVulkanBuffer
         sharedHandle = SharedTextureHandle_t()
         result = fn(size, usageFlags, byref(sharedHandle))
-        return result, sharedHandle
+        return result, sharedHandle.value
 
     def newSharedVulkanSemaphore(self, counting):
         """Create a new tracked Vulkan Semaphore"""
         fn = self.function_table.newSharedVulkanSemaphore
         sharedHandle = SharedTextureHandle_t()
         result = fn(counting, byref(sharedHandle))
-        return result, sharedHandle
+        return result, sharedHandle.value
 
     def refResource(self, sharedHandle):
         """Grab a reference to hSharedHandle, and optionally generate a new IPC handle if pNewIpcHandle is not nullptr"""
@@ -7630,7 +7925,7 @@ class IVRIPCResourceManagerClient(object):
         dmabufAttributes = DmabufAttributes_t()
         sharedHandle = SharedTextureHandle_t()
         result = fn(applicationType, byref(dmabufAttributes), byref(sharedHandle))
-        return result, dmabufAttributes, sharedHandle
+        return result, dmabufAttributes, sharedHandle.value
 
     def receiveSharedFd(self, ipcHandle):
         """
@@ -7642,6 +7937,52 @@ class IVRIPCResourceManagerClient(object):
         outFd = c_int()
         result = fn(ipcHandle, byref(outFd))
         return result, outFd.value
+
+
+class IVRRuntimeInformation_FnTable(Structure):
+    _fields_ = [
+        ("getRequestedVulkanInstanceExtensions", OPENVR_FNTABLE_CALLTYPE(openvr_bool, EVRVulkanInstanceRequirementType, c_uint32, c_char_p, POINTER(c_uint32))),
+        ("getRequestedVulkanDeviceExtensions", OPENVR_FNTABLE_CALLTYPE(openvr_bool, EVRVulkanDeviceRequirementType, c_uint32, c_char_p, POINTER(c_uint32))),
+    ]
+
+
+class IVRRuntimeInformation(object):
+    def __init__(self):
+        version_key = IVRRuntimeInformation_Version
+        _checkInterfaceVersion(version_key)
+        fn_key = 'FnTable:' + version_key
+        fn_type = IVRRuntimeInformation_FnTable
+        fn_table_ptr = cast(getGenericInterface(fn_key), POINTER(fn_type))
+        if fn_table_ptr is None:
+            raise OpenVRError("Error retrieving VR API for IVRRuntimeInformation")
+        self.function_table = fn_table_ptr.contents
+
+    def getRequestedVulkanInstanceExtensions(self, type_):
+        """
+    Returns a set of Vulkan instance extensions SteamVR may need during a session, either as a requirement or
+    required if available.
+
+    When querying _RequiredIfAvailable, the runtime must check for itself whether the extension is avaialble, and
+    must enable it if so.
+
+    The set of extensions returned will be a superset of the extensions the compositor actually requires through
+    IVRCompositor::GetVulkanInstanceExtensionsRequired, but can be called before the physical device is known, and
+    without an active vrcompositor instance.
+    """
+        fn = self.function_table.getRequestedVulkanInstanceExtensions
+        requiredSize = c_uint32()
+        fn(type_, 0, None, byref(requiredSize))
+        value = ctypes.create_string_buffer(max(1, requiredSize.value))
+        result = fn(type_, len(value), value, byref(requiredSize))
+        return result, bytes(value.value).decode('utf-8')
+
+    def getRequestedVulkanDeviceExtensions(self, type_):
+        fn = self.function_table.getRequestedVulkanDeviceExtensions
+        requiredSize = c_uint32()
+        fn(type_, 0, None, byref(requiredSize))
+        value = ctypes.create_string_buffer(max(1, requiredSize.value))
+        result = fn(type_, len(value), value, byref(requiredSize))
+        return result, bytes(value.value).decode('utf-8')
 
 
 ####################
@@ -7675,7 +8016,21 @@ def init(applicationType, pStartupInfo=None):
     """
     initInternal2(applicationType, pStartupInfo)
     # Retrieve "System" API
-    return VRSystem()
+    system = VRSystem()
+    # Tell the runtime which SDK version we were built
+    # against, as upstream VR_Init does since 2.15;
+    # runtime behavior keys off this (for example,
+    # overlay backsides). setSDKVersion raises on error.
+    try:
+        system.setSDKVersion(
+            k_nSteamVRVersionMajor,
+            k_nSteamVRVersionMinor,
+            k_nSteamVRVersionBuild,
+        )
+    except Exception:
+        shutdown()
+        raise
+    return system
 
 
 def shutdown():

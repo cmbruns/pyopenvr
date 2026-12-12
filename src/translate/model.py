@@ -372,15 +372,48 @@ class Method(FunctionBase):
             # machinery, which would pass a single c_char as the
             # buffer. Wrap them by hand with the usual two-call
             # pattern instead.
-            docstring = f'"""{self.docstring}"""\n                    ' if self.docstring else ''
-            return textwrap.dedent(f"""\
-                def {self.py_method_name()}(self, type_):
-                    {docstring}fn = self.function_table.{self.py_method_name()}
-                    requiredSize = c_uint32()
-                    fn(type_, 0, None, byref(requiredSize))
-                    value = ctypes.create_string_buffer(max(1, requiredSize.value))
-                    result = fn(type_, len(value), value, byref(requiredSize))
-                    return result, bytes(value.value).decode('utf-8')""")
+            lines = [f'def {self.py_method_name()}(self, type_):']
+            if self.docstring:
+                lines.append(f'    """{self.docstring}"""')
+            lines += [
+                f'    fn = self.function_table.{self.py_method_name()}',
+                '    requiredSize = c_uint32()',
+                '    fn(type_, 0, None, byref(requiredSize))',
+                '    value = ctypes.create_string_buffer(max(1, requiredSize.value))',
+                '    result = fn(type_, len(value), value, byref(requiredSize))',
+                "    return result, bytes(value.value).decode('utf-8')",
+            ]
+            return '\n'.join(lines)
+        if self.name == 'ComputeDistortionSet':
+            # The pInput/pOutput arrays have no VR_ARRAY_COUNT
+            # annotation, so the generic machinery would allocate a
+            # single output struct regardless of nNumCoordinates.
+            # Wrap by hand: accept a sequence of (u, v) pairs or
+            # DistortionCoordinate_t, return an array of the same
+            # length.
+            lines = [
+                'def computeDistortionSet(self, eye, channel, '
+                'asNormalizedDeviceCoordinates, input):',
+            ]
+            if self.docstring:
+                lines.append(f'    """{self.docstring}"""')
+            lines += [
+                '    fn = self.function_table.computeDistortionSet',
+                '    coords = [',
+                '        item if isinstance(item, DistortionCoordinate_t)',
+                '        else DistortionCoordinate_t(item[0], item[1])',
+                '        for item in input',
+                '    ]',
+                '    inputArray = (DistortionCoordinate_t * len(coords))(*coords)',
+                '    output = (DistortionCoordinate_t * len(coords))()',
+                '    result = fn(',
+                '        eye, channel, asNormalizedDeviceCoordinates, len(coords),',
+                '        byref(inputArray[0]) if coords else None,',
+                '        byref(output[0]) if coords else None,',
+                '    )',
+                '    return result, output',
+            ]
+            return '\n'.join(lines)
         return super().ctypes_string(in_params=['self', ])
 
     def ctypes_fntable_string(self):

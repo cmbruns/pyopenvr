@@ -807,6 +807,18 @@ class InitError_Init_VRDashboardPathFailure(InitError):
     pass
 
 
+class InitError_Init_InstallationTooOld(InitError):
+    pass
+
+
+class InitError_Init_ClientVersionAlreadyProvided(InitError):
+    pass
+
+
+class InitError_Init_NotAvailableToRuntimeInformationApps(InitError):
+    pass
+
+
 class InitError_Driver_Failed(InitError):
     pass
 
@@ -864,6 +876,10 @@ class InitError_Driver_PeerDriverNotInstalled(InitError):
 
 
 class InitError_Driver_WirelessHmdNotConnected(InitError):
+    pass
+
+
+class InitError_Driver_WirelessHmdNotConnectedAndNoSteam(InitError):
     pass
 
 
@@ -1387,6 +1403,30 @@ class InitError_VendorSpecific_HmdFound_UnexpectedConfiguration_1(InitError):
     pass
 
 
+class InitError_VendorSpecific_Oasis_UnlockRequired(InitError):
+    pass
+
+
+class InitError_VendorSpecific_VRLink_OutdatedDriverMESA(InitError):
+    pass
+
+
+class InitError_VendorSpecific_VRLink_OutdatedDriverNVIDIA(InitError):
+    pass
+
+
+class InitError_VendorSpecific_VRLink_NoVideoSupport(InitError):
+    pass
+
+
+class InitError_VendorSpecific_VRLink_NoAdapterFound(InitError):
+    pass
+
+
+class InitError_VendorSpecific_VRLink_NoEncoderSupport(InitError):
+    pass
+
+
 class InitError_Steam_SteamInstallationNotFound(InitError):
     pass
 
@@ -1465,6 +1505,9 @@ InitError.error_index[164] = InitError_Init_VRDashboardCopyFailed
 InitError.error_index[165] = InitError_Init_VRDashboardTokenFailure
 InitError.error_index[166] = InitError_Init_VRDashboardEnvironmentFailure
 InitError.error_index[167] = InitError_Init_VRDashboardPathFailure
+InitError.error_index[168] = InitError_Init_InstallationTooOld
+InitError.error_index[169] = InitError_Init_ClientVersionAlreadyProvided
+InitError.error_index[171] = InitError_Init_NotAvailableToRuntimeInformationApps
 InitError.error_index[200] = InitError_Driver_Failed
 InitError.error_index[201] = InitError_Driver_Unknown
 InitError.error_index[202] = InitError_Driver_HmdUnknown
@@ -1480,6 +1523,7 @@ InitError.error_index[212] = InitError_Driver_HmdDisplayMirrored
 InitError.error_index[213] = InitError_Driver_HmdDisplayNotFoundLaptop
 InitError.error_index[214] = InitError_Driver_PeerDriverNotInstalled
 InitError.error_index[215] = InitError_Driver_WirelessHmdNotConnected
+InitError.error_index[216] = InitError_Driver_WirelessHmdNotConnectedAndNoSteam
 InitError.error_index[300] = InitError_IPC_ServerInitFailed
 InitError.error_index[301] = InitError_IPC_ConnectFailed
 InitError.error_index[302] = InitError_IPC_SharedStateInitFailed
@@ -1610,6 +1654,12 @@ InitError.error_index[1112] = InitError_VendorSpecific_HmdFound_UserDataError
 InitError.error_index[1113] = InitError_VendorSpecific_HmdFound_ConfigFailedSanityCheck
 InitError.error_index[1114] = InitError_VendorSpecific_OculusRuntimeBadInstall
 InitError.error_index[1115] = InitError_VendorSpecific_HmdFound_UnexpectedConfiguration_1
+InitError.error_index[1150] = InitError_VendorSpecific_Oasis_UnlockRequired
+InitError.error_index[1200] = InitError_VendorSpecific_VRLink_OutdatedDriverMESA
+InitError.error_index[1201] = InitError_VendorSpecific_VRLink_OutdatedDriverNVIDIA
+InitError.error_index[1202] = InitError_VendorSpecific_VRLink_NoVideoSupport
+InitError.error_index[1203] = InitError_VendorSpecific_VRLink_NoAdapterFound
+InitError.error_index[1204] = InitError_VendorSpecific_VRLink_NoEncoderSupport
 InitError.error_index[2000] = InitError_Steam_SteamInstallationNotFound
 InitError.error_index[2001] = InitError_LastError
 
@@ -1777,6 +1827,10 @@ class ApplicationError_SteamVRIsExiting(ApplicationError):
     pass
 
 
+class ApplicationError_WaitingForChaperone(ApplicationError):
+    pass
+
+
 class ApplicationError_BufferTooSmall(ApplicationError, BufferTooSmallError):
     pass
 
@@ -1814,6 +1868,7 @@ ApplicationError.error_index[112] = ApplicationError_OldApplicationQuitting
 ApplicationError.error_index[113] = ApplicationError_TransitionAborted
 ApplicationError.error_index[114] = ApplicationError_IsTemplate
 ApplicationError.error_index[115] = ApplicationError_SteamVRIsExiting
+ApplicationError.error_index[116] = ApplicationError_WaitingForChaperone
 ApplicationError.error_index[200] = ApplicationError_BufferTooSmall
 ApplicationError.error_index[201] = ApplicationError_PropertyNotSet
 ApplicationError.error_index[202] = ApplicationError_UnknownProperty

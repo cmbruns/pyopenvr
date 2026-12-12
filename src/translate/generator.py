@@ -352,7 +352,21 @@ class CTypesGenerator(object):
                 """
                 initInternal2(applicationType, pStartupInfo)
                 # Retrieve "System" API
-                return VRSystem()
+                system = VRSystem()
+                # Tell the runtime which SDK version we were built
+                # against, as upstream VR_Init does since 2.15;
+                # runtime behavior keys off this (for example,
+                # overlay backsides). setSDKVersion raises on error.
+                try:
+                    system.setSDKVersion(
+                        k_nSteamVRVersionMajor,
+                        k_nSteamVRVersionMinor,
+                        k_nSteamVRVersionBuild,
+                    )
+                except Exception:
+                    shutdown()
+                    raise
+                return system
             
             
             def shutdown():

@@ -4,4 +4,4 @@
 # 3) we can import it into your module
 # http://stackoverflow.com/questions/458550/standard-way-to-embed-version-into-python-package
 
-__version__ = '2.12.1401'
+__version__ = '2.18.0401'
