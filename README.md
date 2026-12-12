@@ -1,13 +1,13 @@
 # pyopenvr
 ### Unofficial python bindings for Valve's OpenVR virtual reality SDK, located at https://github.com/ValveSoftware/openvr
 
-## DEPRECATION NOTICE
+## OpenVR or OpenXR?
 
-Our upstream SDK OpenVR is no longer being updated. Everyone is switching to OpenXR instead. We are working on similar bindings for OpenXR at https://github.com/cmbruns/pyopenxr
+Valve recommends OpenXR for new development, and we maintain similar bindings for OpenXR at https://github.com/cmbruns/pyopenxr . OpenVR SDK releases have resumed, however, and pyopenvr tracks them; the current release wraps OpenVR 2.18.4.
 
 ## Installation
-- [ ] Install Python 3.5+ https://www.python.org/download/
-- [ ] Install HTC Vive SteamVR
+- [ ] Install Python 3.9+ https://www.python.org/download/
+- [ ] Install SteamVR
 - [ ] ``pip install openvr`` OR download the installer at https://github.com/cmbruns/pyopenvr/releases
 
 ## Use
@@ -29,4 +29,4 @@ openvr.shutdown()
 ```
 
 
-For more advanced usage, consult the example at https://github.com/cmbruns/pyopenvr/blob/master/src/samples/glfw/hellovr_glfw.py, which is a complete faithful translation into python from the original C++ sample at https://github.com/ValveSoftware/openvr/tree/master/samples/hellovr_opengl
+For more advanced usage, consult the example at https://github.com/cmbruns/pyopenvr/blob/main/src/samples/glfw/hellovr_glfw.py, which is a complete faithful translation into python from the original C++ sample at https://github.com/ValveSoftware/openvr/tree/master/samples/hellovr_opengl
