@@ -1851,7 +1851,7 @@ EVRInputStringBits = ENUM_TYPE
 VRInputString_Hand = ENUM_VALUE_TYPE(1)
 VRInputString_ControllerType = ENUM_VALUE_TYPE(2)
 VRInputString_InputSource = ENUM_VALUE_TYPE(4)
-VRInputString_All = ENUM_VALUE_TYPE(4294967295)
+VRInputString_All = ENUM_VALUE_TYPE(-1)
 
 EIOBufferError = ENUM_TYPE
 IOBuffer_Success = ENUM_VALUE_TYPE(0)
@@ -5167,7 +5167,7 @@ class IVRCompositor(object):
         sharedTextureHandle = glSharedTextureHandle_t()
         error = fn(eye, byref(textureId), byref(sharedTextureHandle))
         openvr.error_code.CompositorError.check_error_value(error)
-        return textureId, sharedTextureHandle.value
+        return textureId, sharedTextureHandle
 
     def releaseSharedGLTexture(self, textureId, sharedTextureHandle):
         fn = self.function_table.releaseSharedGLTexture
@@ -6169,7 +6169,7 @@ class IVROverlay(object):
         sharedHandle = SharedTextureHandle_t()
         error = fn(overlayHandle, byref(sharedHandle))
         openvr.error_code.OverlayError.check_error_value(error)
-        return sharedHandle.value
+        return sharedHandle
 
     def createDashboardOverlay(self, overlayKey: str, overlayFriendlyName: str):
         """Creates a dashboard overlay and returns its handle"""
@@ -6778,7 +6778,7 @@ class IVRTrackedCamera(object):
         handle = TrackedCameraHandle_t()
         error = fn(deviceIndex, byref(handle))
         openvr.error_code.TrackedCameraError.check_error_value(error)
-        return handle.value
+        return handle
 
     def releaseVideoStreamingService(self, trackedCamera) -> None:
         fn = self.function_table.releaseVideoStreamingService
@@ -6919,7 +6919,7 @@ class IVRScreenshots(object):
             vRFilename = bytes(vRFilename, encoding='utf-8')
         error = fn(byref(outScreenshotHandle), type_, previewFilename, vRFilename)
         openvr.error_code.ScreenshotError.check_error_value(error)
-        return outScreenshotHandle.value
+        return outScreenshotHandle
 
     def hookScreenshot(self, supportedTypes) -> None:
         """
@@ -7005,7 +7005,7 @@ class IVRScreenshots(object):
             vRFilename = bytes(vRFilename, encoding='utf-8')
         error = fn(byref(outScreenshotHandle), previewFilename, vRFilename)
         openvr.error_code.ScreenshotError.check_error_value(error)
-        return outScreenshotHandle.value
+        return outScreenshotHandle
 
     def submitScreenshot(self, screenshotHandle, type_, sourcePreviewFilename: str, sourceVRFilename: str) -> None:
         """
@@ -7615,7 +7615,7 @@ class IVRIOBuffer(object):
         buffer = IOBufferHandle_t()
         error = fn(path, mode, elementSize, elements, byref(buffer))
         openvr.error_code.IOBufferError.check_error_value(error)
-        return buffer.value
+        return buffer
 
     def close(self, buffer) -> None:
         """closes a previously opened or created buffer"""
@@ -7847,21 +7847,21 @@ class IVRIPCResourceManagerClient(object):
         fn = self.function_table.newSharedVulkanImage
         sharedHandle = SharedTextureHandle_t()
         result = fn(imageFormat, width, height, renderable, mappable, depthStencil, computeAccess, mutable, mipLevels, arrayLayerCount, additionalVkCreateFlags, additionalVkUsageFlags, byref(sharedHandle))
-        return result, sharedHandle.value
+        return result, sharedHandle
 
     def newSharedVulkanBuffer(self, size, usageFlags):
         """Create a new tracked Vulkan Buffer"""
         fn = self.function_table.newSharedVulkanBuffer
         sharedHandle = SharedTextureHandle_t()
         result = fn(size, usageFlags, byref(sharedHandle))
-        return result, sharedHandle.value
+        return result, sharedHandle
 
     def newSharedVulkanSemaphore(self, counting):
         """Create a new tracked Vulkan Semaphore"""
         fn = self.function_table.newSharedVulkanSemaphore
         sharedHandle = SharedTextureHandle_t()
         result = fn(counting, byref(sharedHandle))
-        return result, sharedHandle.value
+        return result, sharedHandle
 
     def refResource(self, sharedHandle):
         """Grab a reference to hSharedHandle, and optionally generate a new IPC handle if pNewIpcHandle is not nullptr"""
@@ -7925,7 +7925,7 @@ class IVRIPCResourceManagerClient(object):
         dmabufAttributes = DmabufAttributes_t()
         sharedHandle = SharedTextureHandle_t()
         result = fn(applicationType, byref(dmabufAttributes), byref(sharedHandle))
-        return result, dmabufAttributes, sharedHandle.value
+        return result, dmabufAttributes, sharedHandle
 
     def receiveSharedFd(self, ipcHandle):
         """

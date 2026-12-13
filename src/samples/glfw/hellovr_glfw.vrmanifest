@@ -5,11 +5,15 @@
       "app_key": "org.bruns.pyopenvr.hellovr_glfw",
       "launch_type": "binary",
       "binary_path_windows": "C:/Windows/System32/cmd.exe",
+      "binary_path_linux": "python3",
+      "arguments": "",
       "strings": {
         "en_us": {
-          "name": "hellovr_glfw"
+          "name": "hellovr_glfw",
+          "description": "pyopenvr translation of the OpenVR hellovr_opengl sample"
         }
       }
     }
   ]
 }
+

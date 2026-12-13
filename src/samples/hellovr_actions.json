@@ -1,6 +1,10 @@
 {
       "default_bindings": [
          {
+           "controller_type" : "knuckles",
+           "binding_url" : "hellovr_bindings_knuckles.json"
+         },
+         {
             "controller_type" : "vive_controller",
             "binding_url" : "hellovr_bindings_vive_controller.json"
          },
