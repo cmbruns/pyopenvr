@@ -10,6 +10,8 @@ Valve recommends OpenXR for new development, and we maintain similar bindings fo
 - [ ] Install SteamVR
 - [ ] ``pip install openvr`` OR download the installer at https://github.com/cmbruns/pyopenvr/releases
 
+On Linux, the package includes OpenVR libraries for x86 and 64-bit ARM (aarch64, such as the Steam Frame).
+
 ## Use
 
 ```python
