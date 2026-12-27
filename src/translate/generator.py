@@ -56,7 +56,10 @@ class CTypesGenerator(object):
                 if platform.system() == 'Windows':
                     _openvr_lib_name = "libopenvr_api_64"
                 elif platform.system() == 'Linux':
-                    _openvr_lib_name = "libopenvr_api_64.so"
+                    if platform.machine() in ('aarch64', 'arm64', 'armv8l'):
+                        _openvr_lib_name = "libopenvr_api_arm64.so"
+                    else:
+                        _openvr_lib_name = "libopenvr_api_64.so"
                 elif platform.system() == 'Darwin':
                     _openvr_lib_name = "libopenvr_api_32.dylib"  # Universal 32-bit and 64-bit library.
                 else:
@@ -75,7 +78,14 @@ class CTypesGenerator(object):
 
             # Load library
             _openvr_lib_path = resource_filename("openvr", _openvr_lib_name)
-            _openvr = ctypes.cdll.LoadLibrary(_openvr_lib_path)
+            try:
+                _openvr = ctypes.cdll.LoadLibrary(_openvr_lib_path)
+            except OSError as exc:
+                if platform.system() != 'Linux':
+                    raise
+                raise OSError(
+                    f"Could not load {{_openvr_lib_name}} in {{8 * sizeof(c_void_p)}}-bit python on {{platform.machine()}}. "
+                    f"Linux libraries are included for x86 and 64-bit ARM only. Cause: {{exc}}") from exc
             
             # Function pointer table calling convention
             if platform.system() == 'Windows':
