@@ -18,6 +18,7 @@ conversions = {
     'bin/osx32/libopenvr_api.dylib': 'openvr/libopenvr_api_32.dylib',
     'bin/linux32/libopenvr_api.so': 'openvr/libopenvr_api_32.so',
     'bin/linux64/libopenvr_api.so': 'openvr/libopenvr_api_64.so',
+    'bin/linuxarm64/libopenvr_api.so': 'openvr/libopenvr_api_arm64.so',
     'headers/openvr.h': 'translate/openvr.h',
     'headers/openvr_capi.h': 'translate/openvr_capi.h',
 }
